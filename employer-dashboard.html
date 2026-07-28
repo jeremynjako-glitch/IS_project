@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PataKazi | Employer Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="brand">PataKazi</div>
+          <div class="nav-links"></div>
+        </nav>
+      </div>
+    </header>
+    <main class="container section">
+      <h2 class="mb-2">Employer dashboard</h2>
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-body">
+            <h3>Post a vacancy</h3>
+            <form id="jobForm">
+              <div class="form-grid">
+                <div>
+                  <label>Title</label>
+                  <input id="title" required />
+                </div>
+                <div>
+                  <label>Location</label>
+                  <input id="location" required />
+                </div>
+                <div style="grid-column: 1 / -1;">
+                  <label>Description</label>
+                  <textarea id="description" required></textarea>
+                </div>
+                <div>
+                  <label>Required skills</label>
+                  <input id="requiredSkills" placeholder="HTML, CSS" />
+                </div>
+                <div>
+                  <label>Salary</label>
+                  <input id="salary" />
+                </div>
+              </div>
+              <div class="spacer"></div>
+              <button class="btn btn-primary" type="submit">Save vacancy</button>
+            </form>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-body">
+            <h3>Recommended candidates</h3>
+            <div id="candidateList"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="app.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const user = requireAuth(['employer']);
+        if (!user) return;
+        const state = loadState();
+        const form = document.getElementById('jobForm');
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const job = {
+            id: Date.now(),
+            title: document.getElementById('title').value.trim(),
+            company: user.company || 'Your Company',
+            location: document.getElementById('location').value.trim(),
+            salary: document.getElementById('salary').value.trim(),
+            type: 'Full-time',
+            requiredSkills: document.getElementById('requiredSkills').value.split(',').map(item => item.trim()).filter(Boolean),
+            description: document.getElementById('description').value.trim(),
+            posted: new Date().toISOString().slice(0, 10),
+            status: 'pending',
+            employerId: user.id
+          };
+          state.jobs.push(job);
+          saveState(state);
+          form.reset();
+          window.location.reload();
+        });
+
+        const candidates = state.users.filter(entry => entry.role === 'seeker').slice(0, 3);
+        document.getElementById('candidateList').innerHTML = candidates.map(seeker => `
+          <article class="app-card mb-1">
+            <h4>${seeker.name}</h4>
+            <p class="job-meta">${seeker.location}</p>
+            <p>${seeker.bio}</p>
+            <div class="tag-list">${(seeker.skills || []).map(skill => `<span class="badge">${skill}</span>`).join('')}</div>
+          </article>
+        `).join('');
+      });
+    </script>
+  </body>
+</html>

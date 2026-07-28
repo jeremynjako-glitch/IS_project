@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PataKazi | Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="brand">PataKazi</div>
+          <div class="nav-links"></div>
+        </nav>
+      </div>
+    </header>
+    <main class="container section">
+      <h2 class="mb-2">Administration console</h2>
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-body">
+            <h3>Pending postings</h3>
+            <div id="pendingJobs"></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-body">
+            <h3>Platform analytics</h3>
+            <div id="analytics"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="app.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const user = requireAuth(['admin']);
+        if (!user) return;
+        const state = loadState();
+        const pendingJobs = state.jobs.filter(job => job.status === 'pending');
+        document.getElementById('pendingJobs').innerHTML = pendingJobs.map(job => `
+          <article class="app-card mb-1">
+            <h4>${job.title}</h4>
+            <p class="job-meta">${job.company} • ${job.location}</p>
+            <p>${job.description}</p>
+            <div class="spacer"></div>
+            <button class="btn btn-success" onclick="approveJob(${job.id})">Approve</button>
+            <button class="btn btn-danger" onclick="rejectJob(${job.id})">Reject</button>
+          </article>
+        `).join('');
+
+        document.getElementById('analytics').innerHTML = `
+          <p><strong>${state.users.length}</strong> total accounts</p>
+          <p><strong>${state.jobs.length}</strong> total vacancies</p>
+          <p><strong>${state.applications.length}</strong> applications tracked</p>
+          <div class="spacer"></div>
+          <a class="btn btn-secondary" href="jobs.html">Export summary</a>
+        `;
+      });
+
+      function approveJob(id) {
+        const state = loadState();
+        const job = state.jobs.find(item => item.id === id);
+        if (job) job.status = 'approved';
+        saveState(state);
+        window.location.reload();
+      }
+
+      function rejectJob(id) {
+        const state = loadState();
+        const job = state.jobs.find(item => item.id === id);
+        if (job) job.status = 'rejected';
+        saveState(state);
+        window.location.reload();
+      }
+    </script>
+  </body>
+</html>

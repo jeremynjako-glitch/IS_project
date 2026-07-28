@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PataKazi | Skill-Based Youth Recruitment</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="home">
+    <header>
+      <div class="container">
+        <nav>
+          <div class="brand">PataKazi</div>
+          <div class="nav-links"></div>
+        </nav>
+        <div class="hero hero-grid">
+          <div>
+            <h1>Match Kenyan youth to work that fits their skills.</h1>
+            <p>Discover open roles, compare your fit using skill-match percentages, and help employers find talent faster with a locally relevant recruitment experience.</p>
+            <div class="spacer"></div>
+            <a class="btn btn-primary" href="register.html">Create account</a>
+            <a class="btn btn-secondary" href="jobs.html" style="margin-left: 0.5rem;">Browse jobs</a>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3>Prototype highlights</h3>
+              <ul>
+                <li>Role-based dashboards for seekers, employers, and admins</li>
+                <li>Skill-based recommendations with match percentages</li>
+                <li>Mocked demo data and local storage persistence</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="stats">
+        <div class="stat"><strong>1,248</strong><span class="muted">Active youth profiles</span></div>
+        <div class="stat"><strong>86%</strong><span class="muted">Average match rate</span></div>
+        <div class="stat"><strong>320</strong><span class="muted">Live vacancies</span></div>
+        <div class="stat"><strong>24/7</strong><span class="muted">Admin review support</span></div>
+      </div>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>Featured opportunities</h2>
+          <a class="pill" href="jobs.html">See all</a>
+        </div>
+        <div class="grid grid-3" id="featuredJobs"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const state = loadState();
+        const featured = state.jobs.filter(job => job.status === 'approved').slice(0, 3);
+        const host = document.getElementById('featuredJobs');
+        host.innerHTML = featured.map(job => `
+          <article class="job-card">
+            <h4>${job.title}</h4>
+            <p class="job-meta">${job.company} • ${job.location}</p>
+            <p>${job.description}</p>
+            <div class="tag-list mb-2">${job.requiredSkills.map(skill => `<span class="badge">${skill}</span>`).join('')}</div>
+            <a class="btn btn-primary" href="jobs.html">View role</a>
+          </article>
+        `).join('');
+      });
+    </script>
+  </body>
+</html>
