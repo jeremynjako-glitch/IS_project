@@ -46,55 +46,90 @@
               </div>
               <div class="spacer"></div>
               <button class="btn btn-primary" type="submit">Save vacancy</button>
+              <p id="jobMessage" class="mt-1 muted"></p>
             </form>
+            <div class="divider"></div>
+            <h4 class="mb-1">Your postings</h4>
+            <div id="myJobs">Loading...</div>
           </div>
         </section>
         <section class="card">
           <div class="card-body">
-            <h3>Recommended candidates</h3>
-            <div id="candidateList"></div>
+            <h3>Candidates</h3>
+            <div id="candidateList">Loading...</div>
           </div>
         </section>
       </div>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
     <script src="app.js"></script>
     <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const user = requireAuth(['employer']);
-        if (!user) return;
-        const state = loadState();
-        const form = document.getElementById('jobForm');
-        form.addEventListener('submit', (event) => {
+      let currentUser = null;
+
+      async function refreshMyJobs() {
+        const myJobs = await getJobsForEmployer(currentUser.id);
+        document.getElementById('myJobs').innerHTML = myJobs.length ? myJobs.map(job => `
+          <article class="app-card mb-1">
+            <h4>${job.title} <span class="pill" style="margin-left:.4rem;">${job.status}</span></h4>
+            <p class="job-meta">${job.location} • ${job.salary || ''}</p>
+          </article>
+        `).join('') : '<p class="muted">You haven\'t posted any vacancies yet.</p>';
+      }
+
+      async function refreshCandidates() {
+        // Simple recommendation view: rank all job-seeker profiles against
+        // this employer's most recent approved vacancy's required skills.
+        const myJobs = await getJobsForEmployer(currentUser.id);
+        const referenceJob = myJobs.find(j => j.status === 'approved') || myJobs[0];
+        const seekers = await getSeekers(20);
+
+        const ranked = seekers.map(s => ({
+          ...s,
+          match: referenceJob ? computeMatchPercentage(s.skills || [], referenceJob.required_skills || []) : 0
+        })).sort((a, b) => b.match - a.match);
+
+        document.getElementById('candidateList').innerHTML = ranked.length ? ranked.slice(0, 5).map(seeker => `
+          <article class="app-card mb-1">
+            <h4>${seeker.name} ${referenceJob ? `<span class="match-badge">${seeker.match}% match</span>` : ''}</h4>
+            <p class="job-meta">${seeker.location || ''}</p>
+            <p>${seeker.bio || ''}</p>
+            <div class="tag-list">${(seeker.skills || []).map(skill => `<span class="badge">${skill}</span>`).join('')}</div>
+          </article>
+        `).join('') : '<p class="muted">No job seeker profiles yet.</p>';
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        currentUser = await requireAuth(['employer']);
+        if (!currentUser) return;
+
+        document.getElementById('jobForm').addEventListener('submit', async (event) => {
           event.preventDefault();
+          const msg = document.getElementById('jobMessage');
+          msg.textContent = 'Saving...';
+
           const job = {
-            id: Date.now(),
+            employer_id: currentUser.id,
             title: document.getElementById('title').value.trim(),
-            company: user.company || 'Your Company',
+            company: currentUser.company || 'Your Company',
             location: document.getElementById('location').value.trim(),
             salary: document.getElementById('salary').value.trim(),
             type: 'Full-time',
-            requiredSkills: document.getElementById('requiredSkills').value.split(',').map(item => item.trim()).filter(Boolean),
+            required_skills: document.getElementById('requiredSkills').value.split(',').map(s => s.trim()).filter(Boolean),
             description: document.getElementById('description').value.trim(),
-            posted: new Date().toISOString().slice(0, 10),
-            status: 'pending',
-            employerId: user.id
+            status: 'pending'
           };
-          state.jobs.push(job);
-          saveState(state);
-          form.reset();
-          window.location.reload();
+
+          const { error } = await createJob(job);
+          if (error) { msg.textContent = error.message; return; }
+
+          msg.textContent = 'Vacancy submitted — awaiting admin approval.';
+          event.target.reset();
+          await refreshMyJobs();
         });
 
-        const candidates = state.users.filter(entry => entry.role === 'seeker').slice(0, 3);
-        document.getElementById('candidateList').innerHTML = candidates.map(seeker => `
-          <article class="app-card mb-1">
-            <h4>${seeker.name}</h4>
-            <p class="job-meta">${seeker.location}</p>
-            <p>${seeker.bio}</p>
-            <div class="tag-list">${(seeker.skills || []).map(skill => `<span class="badge">${skill}</span>`).join('')}</div>
-          </article>
-        `).join('');
+        await refreshMyJobs();
+        await refreshCandidates();
       });
     </script>
   </body>

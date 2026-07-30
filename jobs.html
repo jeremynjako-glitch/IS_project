@@ -36,15 +36,15 @@
           </div>
         </div>
       </div>
-      <div id="jobsList" class="grid"></div>
+      <div id="jobsList" class="grid">Loading...</div>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
     <script src="app.js"></script>
     <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const state = loadState();
-        const jobs = state.jobs.filter(job => job.status === 'approved');
-        const seeker = getCurrentUser();
+      document.addEventListener('DOMContentLoaded', async () => {
+        const jobs = await getJobs('approved');
+        const seekerProfile = await getCurrentUser();
         const searchInput = document.getElementById('searchInput');
         const locationFilter = document.getElementById('locationFilter');
         const jobsList = document.getElementById('jobsList');
@@ -55,27 +55,28 @@
           const term = searchInput.value.trim().toLowerCase();
           const location = locationFilter.value;
           const visible = jobs.filter(job => {
-            const matchesTerm = !term || `${job.title} ${job.description} ${job.requiredSkills.join(' ')}`.toLowerCase().includes(term);
+            const haystack = `${job.title} ${job.description} ${(job.required_skills || []).join(' ')}`.toLowerCase();
+            const matchesTerm = !term || haystack.includes(term);
             const matchesLocation = !location || job.location === location;
             return matchesTerm && matchesLocation;
           });
 
-          jobsList.innerHTML = visible.map(job => {
-            const userSkills = seeker ? seeker.skills || [] : ['HTML', 'CSS'];
-            const match = computeMatchPercentage(userSkills, job.requiredSkills);
+          jobsList.innerHTML = visible.length ? visible.map(job => {
+            const userSkills = seekerProfile ? (seekerProfile.skills || []) : [];
+            const match = computeMatchPercentage(userSkills, job.required_skills || []);
             return `
               <article class="job-card">
                 <div class="section-title">
                   <h4>${job.title}</h4>
                   <span class="match-badge">${match}% match</span>
                 </div>
-                <p class="job-meta">${job.company} • ${job.location} • ${job.salary}</p>
+                <p class="job-meta">${job.company} • ${job.location} • ${job.salary || ''}</p>
                 <p>${job.description}</p>
-                <div class="tag-list mb-2">${job.requiredSkills.map(skill => `<span class="badge">${skill}</span>`).join('')}</div>
+                <div class="tag-list mb-2">${(job.required_skills || []).map(skill => `<span class="badge">${skill}</span>`).join('')}</div>
                 <a class="btn btn-primary" href="seeker-dashboard.html">Apply / View fit</a>
               </article>
             `;
-          }).join('');
+          }).join('') : '<p class="muted">No jobs match your filters.</p>';
         };
 
         searchInput.addEventListener('input', renderJobs);

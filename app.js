@@ -1,67 +1,30 @@
-const STORAGE_KEY = 'patakazi-demo-state-v1';
-const CURRENT_USER_KEY = 'patakazi-current-user';
+// app.js — Supabase-backed version.
+// Requires supabaseClient.js (defines `sb`) to be loaded first.
 
-function createDefaultState() {
-  return {
-    users: [
-      { id: 1, name: 'Amina Njeri', role: 'seeker', email: 'amina@patakazi.co', password: 'demo123', phone: '+254712345678', location: 'Nairobi', education: 'Diploma in ICT', experience: '2 years', skills: ['HTML', 'CSS', 'JavaScript', 'PHP'], bio: 'Frontend-focused youth developer building small business websites.', avatar: 'AN' },
-      { id: 2, name: 'Daniel Otieno', role: 'seeker', email: 'daniel@patakazi.co', password: 'demo123', phone: '+254723456789', location: 'Mombasa', education: 'Certificate in Digital Marketing', experience: '1 year', skills: ['SEO', 'Content', 'Excel', 'Data Entry'], bio: 'Community sales and digital support specialist.', avatar: 'DO' },
-      { id: 3, name: 'Miriam Wambui', role: 'employer', email: 'miriam@mlabs.co', password: 'demo123', phone: '+254734567890', location: 'Nairobi', company: 'M-Kazi Labs', companyDescription: 'Training and staffing agency for youth digital talent.', companySize: '11-50', skills: ['Web Development', 'Training'], avatar: 'MW' },
-      { id: 4, name: 'Kiprotich Langat', role: 'admin', email: 'kiprotich@patakazi.co', password: 'demo123', phone: '+254745678901', location: 'Nakuru', avatar: 'KL' }
-    ],
-    jobs: [
-      { id: 101, title: 'Junior Web Developer', company: 'M-Kazi Labs', location: 'Nairobi', salary: 'KSh 120,000 - 180,000', type: 'Full-time', requiredSkills: ['HTML', 'CSS', 'JavaScript'], description: 'Build modern landing pages and dashboards for SMEs.', posted: '2026-07-20', status: 'approved', employerId: 3 },
-      { id: 102, title: 'Customer Support Analyst', company: 'Sasa Tech', location: 'Kisumu', salary: 'KSh 90,000 - 130,000', type: 'Remote', requiredSkills: ['Excel', 'Communication', 'Data Entry'], description: 'Support clients and manage onboarding workflows.', posted: '2026-07-22', status: 'pending', employerId: 3 },
-      { id: 103, title: 'Digital Marketing Assistant', company: 'M-Kazi Labs', location: 'Nairobi', salary: 'KSh 80,000 - 120,000', type: 'Contract', requiredSkills: ['SEO', 'Content', 'Social Media'], description: 'Create digital campaigns and social media assets.', posted: '2026-07-23', status: 'approved', employerId: 3 }
-    ],
-    applications: [
-      { id: 201, jobId: 101, seekerId: 1, status: 'Shortlisted', appliedAt: '2026-07-24', coverLetter: 'I can build responsive pages and enjoy working with small businesses.' },
-      { id: 202, jobId: 103, seekerId: 2, status: 'Pending', appliedAt: '2026-07-24', coverLetter: 'I can support content and CRM tasks for a growing startup.' }
-    ],
-    activity: [
-      { id: 301, text: 'Amina Njeri applied to Junior Web Developer.', time: '2 hrs ago' },
-      { id: 302, text: 'M-Kazi Labs posted 3 new vacancies.', time: '5 hrs ago' }
-    ]
-  };
+// --------------------------------------------------------------------------
+// Auth + profile helpers
+// --------------------------------------------------------------------------
+
+// Returns the merged { ...authUser, ...profileRow } for the signed-in user,
+// or null if nobody is signed in. Replaces the old getCurrentUser().
+async function getCurrentUser() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return null;
+
+  const { data: profile, error } = await sb
+    .from('profiles')
+    .select('*')
+    .eq('id', user.id)
+    .single();
+
+  if (error || !profile) return null;
+  return { ...profile, email: user.email };
 }
 
-function loadState() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) {
-    const seeded = createDefaultState();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
-    return seeded;
-  }
-  try {
-    return JSON.parse(raw);
-  } catch {
-    const seeded = createDefaultState();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
-    return seeded;
-  }
-}
-
-function saveState(state) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
-
-function getCurrentUser() {
-  const userId = localStorage.getItem(CURRENT_USER_KEY);
-  if (!userId) return null;
-  const state = loadState();
-  return state.users.find(user => user.id === Number(userId)) || null;
-}
-
-function setCurrentUser(userId) {
-  localStorage.setItem(CURRENT_USER_KEY, String(userId));
-}
-
-function clearCurrentUser() {
-  localStorage.removeItem(CURRENT_USER_KEY);
-}
-
-function requireAuth(allowedRoles = []) {
-  const user = getCurrentUser();
+// Redirects to login.html if not signed in, or if signed in with the wrong role.
+// Usage: const user = await requireAuth(['seeker']); if (!user) return;
+async function requireAuth(allowedRoles = []) {
+  const user = await getCurrentUser();
   if (!user) {
     window.location.href = 'login.html';
     return null;
@@ -72,6 +35,116 @@ function requireAuth(allowedRoles = []) {
   }
   return user;
 }
+
+async function signIn(email, password) {
+  return sb.auth.signInWithPassword({ email, password });
+}
+
+// Creates the auth user AND the matching profiles row in one step.
+async function signUpUser(profileData) {
+  const { email, password, ...rest } = profileData;
+
+  const { data: signUpData, error: signUpError } = await sb.auth.signUp({ email, password });
+  if (signUpError) return { error: signUpError };
+
+  const userId = signUpData.user?.id;
+  if (!userId) return { error: { message: 'Could not create account — check your email confirmation settings.' } };
+
+  const { error: profileError } = await sb.from('profiles').insert({ id: userId, ...rest });
+  if (profileError) return { error: profileError };
+
+  return { data: signUpData };
+}
+
+async function logout() {
+  await sb.auth.signOut();
+  window.location.href = 'login.html';
+}
+
+// --------------------------------------------------------------------------
+// Jobs
+// --------------------------------------------------------------------------
+
+// statusFilter: 'approved' | 'pending' | 'rejected' | null (null = whatever RLS allows)
+async function getJobs(statusFilter = null) {
+  let query = sb.from('jobs').select('*').order('created_at', { ascending: false });
+  if (statusFilter) query = query.eq('status', statusFilter);
+  const { data, error } = await query;
+  if (error) { console.error(error); return []; }
+  return data;
+}
+
+async function getJobsForEmployer(employerId) {
+  const { data, error } = await sb.from('jobs').select('*').eq('employer_id', employerId).order('created_at', { ascending: false });
+  if (error) { console.error(error); return []; }
+  return data;
+}
+
+async function createJob(job) {
+  const { data, error } = await sb.from('jobs').insert(job).select().single();
+  if (error) console.error(error);
+  return { data, error };
+}
+
+async function updateJobStatus(jobId, status) {
+  const { error } = await sb.from('jobs').update({ status }).eq('id', jobId);
+  if (error) console.error(error);
+  return { error };
+}
+
+// --------------------------------------------------------------------------
+// Applications
+// --------------------------------------------------------------------------
+
+async function getApplicationsForSeeker(seekerId) {
+  // Pull the related job row in the same query via Supabase's foreign-key join syntax.
+  const { data, error } = await sb
+    .from('applications')
+    .select('*, jobs(*)')
+    .eq('seeker_id', seekerId)
+    .order('applied_at', { ascending: false });
+  if (error) { console.error(error); return []; }
+  return data;
+}
+
+async function getApplicationsForEmployer(employerId) {
+  const { data, error } = await sb
+    .from('applications')
+    .select('*, jobs!inner(*), profiles!applications_seeker_id_fkey(*)')
+    .eq('jobs.employer_id', employerId);
+  if (error) { console.error(error); return []; }
+  return data;
+}
+
+async function applyToJob(jobId, seekerId, coverLetter = '') {
+  const { data, error } = await sb
+    .from('applications')
+    .insert({ job_id: jobId, seeker_id: seekerId, cover_letter: coverLetter })
+    .select()
+    .single();
+  if (error) console.error(error);
+  return { data, error };
+}
+
+async function updateApplicationStatus(applicationId, status) {
+  const { error } = await sb.from('applications').update({ status }).eq('id', applicationId);
+  if (error) console.error(error);
+  return { error };
+}
+
+// --------------------------------------------------------------------------
+// Candidates (for employer dashboard)
+// --------------------------------------------------------------------------
+
+async function getSeekers(limit = 20) {
+  const { data, error } = await sb.from('profiles').select('*').eq('role', 'seeker').limit(limit);
+  if (error) { console.error(error); return []; }
+  return data;
+}
+
+// --------------------------------------------------------------------------
+// Pure helpers (unchanged from the localStorage version)
+// --------------------------------------------------------------------------
 
 function computeMatchPercentage(seekerSkills = [], jobSkills = []) {
   if (!jobSkills.length) return 0;
@@ -98,33 +171,35 @@ function renderNav(user) {
   links.innerHTML = content;
 }
 
-function logout() {
-  clearCurrentUser();
-  window.location.href = 'login.html';
-}
+// --------------------------------------------------------------------------
+// Page bootstrap — handles the login/register forms; every other page's
+// own inline <script> block does its own async data-fetching (see the
+// updated .html files).
+// --------------------------------------------------------------------------
 
-function setupPage() {
-  const user = getCurrentUser();
+async function setupPage() {
+  const user = await getCurrentUser();
   renderNav(user);
   const page = document.body.dataset.page || 'home';
+
   if (page === 'login') {
     const form = document.getElementById('loginForm');
     if (form) {
-      form.addEventListener('submit', (event) => {
+      form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const email = document.getElementById('email').value.trim();
         const password = document.getElementById('password').value;
-        const state = loadState();
-        const found = state.users.find(entry => entry.email === email && entry.password === password);
         const msg = document.getElementById('loginMessage');
-        if (!found) {
-          msg.textContent = 'No matching account found. Try amina@patakazi.co / demo123.';
+        msg.textContent = 'Signing you in...';
+
+        const { data, error } = await signIn(email, password);
+        if (error) {
+          msg.textContent = error.message;
           return;
         }
-        setCurrentUser(found.id);
-        msg.textContent = 'Signing you in...';
+        const profile = await getCurrentUser();
         const routes = { seeker: 'seeker-dashboard.html', employer: 'employer-dashboard.html', admin: 'admin-dashboard.html' };
-        window.location.href = routes[found.role] || 'Website.html';
+        window.location.href = routes[profile?.role] || 'Website.html';
       });
     }
   }
@@ -132,31 +207,34 @@ function setupPage() {
   if (page === 'register') {
     const form = document.getElementById('registerForm');
     if (form) {
-      form.addEventListener('submit', (event) => {
+      form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        const state = loadState();
-        const payload = {
-          id: Date.now(),
-          name: document.getElementById('name').value.trim(),
-          email: document.getElementById('email').value.trim(),
-          password: document.getElementById('password').value,
-          role: document.getElementById('role').value,
-          location: document.getElementById('location').value.trim(),
-          phone: document.getElementById('phone').value.trim(),
-          skills: document.getElementById('skills').value.split(',').map(item => item.trim()).filter(Boolean),
-          education: '',
-          experience: '',
-          bio: ''
-        };
-        if (!payload.name || !payload.email || !payload.password) {
-          document.getElementById('registerMessage').textContent = 'Please fill in the required fields.';
+        const msgEl = document.getElementById('registerMessage');
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const role = document.getElementById('role').value;
+
+        if (!name || !email || !password) {
+          msgEl.textContent = 'Please fill in the required fields.';
           return;
         }
-        state.users.push(payload);
-        saveState(state);
-        setCurrentUser(payload.id);
+        msgEl.textContent = 'Creating your account...';
+
+        const { error } = await signUpUser({
+          name, email, password, role,
+          location: document.getElementById('location').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          skills: document.getElementById('skills').value.split(',').map(s => s.trim()).filter(Boolean),
+          education: '', experience: '', bio: ''
+        });
+
+        if (error) {
+          msgEl.textContent = error.message;
+          return;
+        }
         const routes = { seeker: 'seeker-dashboard.html', employer: 'employer-dashboard.html', admin: 'admin-dashboard.html' };
-        window.location.href = routes[payload.role] || 'Website.html';
+        window.location.href = routes[role] || 'Website.html';
       });
     }
   }

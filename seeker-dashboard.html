@@ -22,47 +22,69 @@
         <section class="card">
           <div class="card-body">
             <h3>Recommended matches</h3>
-            <div id="recommendations"></div>
+            <div id="recommendations">Loading...</div>
           </div>
         </section>
         <section class="card">
           <div class="card-body">
             <h3>Application tracker</h3>
-            <div id="tracker"></div>
+            <div id="tracker">Loading...</div>
           </div>
         </section>
       </div>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
     <script src="app.js"></script>
     <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const user = requireAuth(['seeker']);
-        if (!user) return;
-        const state = loadState();
-        const approvedJobs = state.jobs.filter(job => job.status === 'approved');
-        const recommendations = approvedJobs.map(job => ({ ...job, match: computeMatchPercentage(user.skills || [], job.requiredSkills) })).sort((a, b) => b.match - a.match);
+      let currentUser = null;
+
+      async function refreshTracker() {
+        const seekerApps = await getApplicationsForSeeker(currentUser.id);
+        document.getElementById('tracker').innerHTML = seekerApps.length ? seekerApps.map(app => `
+          <article class="app-card mb-1">
+            <h4>${app.jobs?.title ?? 'Job removed'}</h4>
+            <p class="job-meta">${app.jobs?.company ?? ''}</p>
+            <p>Status: <strong>${app.status}</strong></p>
+            <p class="small">Applied ${app.applied_at}</p>
+          </article>`
+        ).join('') : '<p class="muted">You haven\'t applied to any roles yet.</p>';
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        currentUser = await requireAuth(['seeker']);
+        if (!currentUser) return;
+
+        const approvedJobs = await getJobs('approved');
+        const recommendations = approvedJobs
+          .map(job => ({ ...job, match: computeMatchPercentage(currentUser.skills || [], job.required_skills || []) }))
+          .sort((a, b) => b.match - a.match);
+
         document.getElementById('recommendations').innerHTML = recommendations.slice(0, 3).map(job => `
           <article class="app-card mb-1">
             <h4>${job.title}</h4>
             <p class="job-meta">${job.company} • ${job.location}</p>
             <p>${job.description}</p>
             <span class="match-badge">${job.match}% match</span>
+            <div class="spacer"></div>
+            <button class="btn btn-primary" onclick="applyNow(${job.id}, this)">Apply now</button>
           </article>
         `).join('');
 
-        const seekerApps = state.applications.filter(app => app.seekerId === user.id);
-        document.getElementById('tracker').innerHTML = seekerApps.map(app => {
-          const job = state.jobs.find(item => item.id === app.jobId);
-          return `
-            <article class="app-card mb-1">
-              <h4>${job.title}</h4>
-              <p class="job-meta">${job.company}</p>
-              <p>Status: <strong>${app.status}</strong></p>
-              <p class="small">Applied ${app.appliedAt}</p>
-            </article>`;
-        }).join('');
+        await refreshTracker();
       });
+
+      async function applyNow(jobId, btn) {
+        btn.disabled = true;
+        btn.textContent = 'Applying...';
+        const { error } = await applyToJob(jobId, currentUser.id);
+        if (error) {
+          btn.textContent = error.code === '23505' ? 'Already applied' : 'Error — try again';
+          return;
+        }
+        btn.textContent = 'Applied ✓';
+        await refreshTracker();
+      }
     </script>
   </body>
 </html>

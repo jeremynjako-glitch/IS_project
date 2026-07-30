@@ -21,26 +21,24 @@
         <section class="card">
           <div class="card-body">
             <h3>Pending postings</h3>
-            <div id="pendingJobs"></div>
+            <div id="pendingJobs">Loading...</div>
           </div>
         </section>
         <section class="card">
           <div class="card-body">
             <h3>Platform analytics</h3>
-            <div id="analytics"></div>
+            <div id="analytics">Loading...</div>
           </div>
         </section>
       </div>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
     <script src="app.js"></script>
     <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const user = requireAuth(['admin']);
-        if (!user) return;
-        const state = loadState();
-        const pendingJobs = state.jobs.filter(job => job.status === 'pending');
-        document.getElementById('pendingJobs').innerHTML = pendingJobs.map(job => `
+      async function refreshPending() {
+        const jobs = await getJobs('pending');
+        document.getElementById('pendingJobs').innerHTML = jobs.length ? jobs.map(job => `
           <article class="app-card mb-1">
             <h4>${job.title}</h4>
             <p class="job-meta">${job.company} • ${job.location}</p>
@@ -49,31 +47,41 @@
             <button class="btn btn-success" onclick="approveJob(${job.id})">Approve</button>
             <button class="btn btn-danger" onclick="rejectJob(${job.id})">Reject</button>
           </article>
-        `).join('');
-
-        document.getElementById('analytics').innerHTML = `
-          <p><strong>${state.users.length}</strong> total accounts</p>
-          <p><strong>${state.jobs.length}</strong> total vacancies</p>
-          <p><strong>${state.applications.length}</strong> applications tracked</p>
-          <div class="spacer"></div>
-          <a class="btn btn-secondary" href="jobs.html">Export summary</a>
-        `;
-      });
-
-      function approveJob(id) {
-        const state = loadState();
-        const job = state.jobs.find(item => item.id === id);
-        if (job) job.status = 'approved';
-        saveState(state);
-        window.location.reload();
+        `).join('') : '<p class="muted">No pending postings — all caught up.</p>';
       }
 
-      function rejectJob(id) {
-        const state = loadState();
-        const job = state.jobs.find(item => item.id === id);
-        if (job) job.status = 'rejected';
-        saveState(state);
-        window.location.reload();
+      async function refreshAnalytics() {
+        const [allJobs, seekers] = await Promise.all([
+          getJobs(null), // admin RLS policy allows reading all statuses
+          getSeekers(1000)
+        ]);
+        document.getElementById('analytics').innerHTML = `
+          <p><strong>${seekers.length}</strong> job seeker profiles</p>
+          <p><strong>${allJobs.length}</strong> total vacancies (all statuses)</p>
+          <p><strong>${allJobs.filter(j => j.status === 'approved').length}</strong> approved &amp; live</p>
+          <p><strong>${allJobs.filter(j => j.status === 'pending').length}</strong> awaiting review</p>
+          <div class="spacer"></div>
+          <a class="btn btn-secondary" href="jobs.html">View live board</a>
+        `;
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const user = await requireAuth(['admin']);
+        if (!user) return;
+        await refreshPending();
+        await refreshAnalytics();
+      });
+
+      async function approveJob(id) {
+        await updateJobStatus(id, 'approved');
+        await refreshPending();
+        await refreshAnalytics();
+      }
+
+      async function rejectJob(id) {
+        await updateJobStatus(id, 'rejected');
+        await refreshPending();
+        await refreshAnalytics();
       }
     </script>
   </body>
