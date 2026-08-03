@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PataKazi | Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="login">
+    <div class="auth-shell">
+      <aside class="auth-side">
+        <div class="brand mb-2" style="font-size:1.4rem;">PataKazi</div>
+        <h1>Welcome back.</h1>
+        <p>Sign in to track applications, review matches, and pick up where you left off.</p>
+      </aside>
+      <main class="auth-main">
+        <div class="auth-box card">
+          <div class="card-body">
+            <h2 class="mb-2">Sign in</h2>
+            <p class="muted mb-2">Use the account you registered on this site.</p>
+            <form id="loginForm">
+              <div class="form-grid">
+                <div style="grid-column: 1 / -1;">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" required />
+                </div>
+                <div style="grid-column: 1 / -1;">
+                  <label for="password">Password</label>
+                  <input id="password" type="password" required />
+                </div>
+              </div>
+              <div class="spacer"></div>
+              <button class="btn btn-primary" type="submit" style="width:100%;">Sign in</button>
+              <p id="loginMessage" class="mt-1 muted"></p>
+            </form>
+            <p class="mt-1 small">Don't have an account? <a href="register.html" style="color:var(--primary); font-weight:700;">Sign up</a></p>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
