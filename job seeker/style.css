@@ -1,0 +1,164 @@
+<style>
+* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* LEFT SIDE */
+
+.left-side {
+    width: 45%;
+    background-color: #111111;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+}
+
+.left-side img {
+    width: 70%;
+    max-width: 400px;
+    height: auto;
+    object-fit: contain;
+}
+
+.left-side h2 {
+    color: white;
+    margin-top: 30px;
+    font-size: 28px;
+    text-align: center;
+}
+
+/* RIGHT SIDE */
+
+.right-side {
+    width: 55%;
+    background-color: #0a8f35;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    width: 70%;
+    max-width: 500px;
+
+    background-color: white;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.login-box h1 {
+    color: #0a8f35;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    padding: 15px;
+    margin-bottom: 20px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+}
+
+.login-btn {
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background-color: #0a8f35;
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background-color: #076b28;
+}
+
+.forgot {
+    display: block;
+
+    text-align: center;
+
+    margin-top: 20px;
+
+    color: #0a8f35;
+
+    text-decoration: none;
+}
+
+.signup-text {
+    text-align: center;
+
+    margin-top: 20px;
+}
+
+.signup-text a {
+    color: #0a8f35;
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+.google-btn {
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 20px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 8px;
+
+    background-color: white;
+
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
+.google-btn:hover {
+    background-color: #f2f2f2;
+}
+</style>

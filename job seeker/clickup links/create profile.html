@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Profile</title>
+
+    <link rel="stylesheet" href="profile.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <img src="d3.jpg" alt="PataKazi Logo" class="logo">
+
+            <h2>Job Seeker</h2>
+
+            <a href="../jobseeker dashboard.html">🏠 Dashboard</a>
+
+            <a href="create profile.html">👤 Create Profile</a>
+
+            <a href="searchjobs.html">🔍 Search Jobs</a>
+
+            <a href="view matches.html">⭐ View Matches</a>
+
+            <a href="track.html">📋 Track Applications</a>
+
+            <a href="view vacancy.html">💼 View Vacancies</a>
+
+            <a href="../IS Project.html">🚪 Logout</a>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="content">
+
+            <div class="welcome-box">
+
+                <h1>Create Your Profile</h1>
+
+                <p>
+                    Fill in your information to help employers find you.
+                </p>
+
+            </div>
+
+            <form id="profileForm">
+
+                <div class="row">
+
+                    <div class="input-group">
+
+                        <label>First Name</label>
+
+                        <input type="text" id="firstName">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Last Name</label>
+
+                        <input type="text" id="lastName">
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="input-group">
+
+                        <label>Email</label>
+
+                        <input type="email" id="email">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Phone Number</label>
+
+                        <input type="text" id="phoneNumber">
+
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Location</label>
+
+                    <input type="text" id="location">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Education Level</label>
+
+                    <input type="text" id="educationLevel">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Skills</label>
+
+                    <textarea id="skills"></textarea>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Experience</label>
+
+                    <textarea id="experience"></textarea>
+
+                </div>
+
+                <button type="submit" class="save-btn">
+
+                    Save Profile
+
+                </button>
+
+            </form>
+
+        </main>
+
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+    const supabaseUrl = "https://fcylzerkxyaiafcosgow.supabase.co";
+
+    const supabaseKey = "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
+
+    const client = supabase.createClient(
+        supabaseUrl,
+        supabaseKey
+    );
+
+    document
+        .getElementById("profileForm")
+        .addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const firstName =
+                document.getElementById("firstName").value;
+
+            const lastName =
+                document.getElementById("lastName").value;
+
+            const phoneNumber =
+                document.getElementById("phoneNumber").value;
+
+            const educationLevel =
+                document.getElementById("educationLevel").value;
+
+            const { data, error } = await client
+                .from("Job Seekers")
+                .insert([
+                    {
+                        firstName: firstName,
+                        lastName: lastName,
+                        phoneNumber: phoneNumber,
+                        educationLevel: educationLevel
+                    }
+                ]);
+
+            if (error) {
+
+                alert("Error: " + error.message);
+
+                console.log(error);
+
+            } else {
+
+                alert("Profile saved successfully!");
+
+                console.log(data);
+
+            }
+
+        });
+
+</script>
+
+</body> 
+
+</html>
+
