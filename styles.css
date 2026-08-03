@@ -73,3 +73,72 @@ ul { padding-left: 1.25rem; }
 @media (max-width: 800px) {
   .hero-grid, .grid-2, .grid-3, .stats, .form-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Sidebar dashboard layout
+   Used by login.html, seeker-dashboard.html, admin-dashboard.html.
+   Kept in the site's existing teal/amber palette (var(--primary) etc.)
+   rather than introducing a second brand color.
+   ========================================================================== */
+.shell { display: flex; min-height: 100vh; }
+
+.side-nav {
+  width: 260px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+  color: white;
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+.side-nav .brand { font-size: 1.3rem; margin-bottom: 0.25rem; }
+.side-nav .side-tagline { color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 1.75rem; }
+.side-nav a, .side-nav button.side-link {
+  display: flex; align-items: center; gap: 0.6rem;
+  color: rgba(255,255,255,0.92);
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none; background: none; width: 100%; text-align: left; cursor: pointer;
+  font-family: inherit;
+}
+.side-nav a:hover, .side-nav button.side-link:hover { background: rgba(255,255,255,0.14); }
+.side-nav a.active { background: rgba(255,255,255,0.2); }
+.side-nav .side-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2); }
+
+.dash-content { flex: 1; padding: 2rem clamp(1rem, 4vw, 2.5rem); min-width: 0; }
+.welcome-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+  padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+}
+.welcome-box h1 { color: var(--primary-dark); margin: 0 0 0.35rem; font-size: 1.5rem; }
+
+.stat-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.stat-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 1.25rem; text-align: center; box-shadow: 0 6px 18px rgba(15,23,42,0.05);
+}
+.stat-box h2 { color: var(--primary-dark); font-size: 1.6rem; margin: 0 0 0.3rem; }
+.stat-box p { color: var(--muted); margin: 0; }
+
+.auth-shell { display: flex; min-height: 100vh; }
+.auth-side {
+  width: 40%; min-width: 320px;
+  background: linear-gradient(160deg, var(--primary), var(--primary-dark));
+  color: white; display: flex; flex-direction: column; justify-content: center;
+  padding: 3rem;
+}
+.auth-side h1 { font-size: 2rem; margin-bottom: 0.75rem; }
+.auth-side p { color: rgba(255,255,255,0.9); }
+.auth-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.auth-box { width: 100%; max-width: 420px; }
+
+@media (max-width: 900px) {
+  .shell, .auth-shell { flex-direction: column; }
+  .side-nav { width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .side-nav .side-footer { margin-top: 0.5rem; width: 100%; }
+  .stat-row { grid-template-columns: 1fr; }
+  .auth-side { width: 100%; padding: 2rem; }
+}

@@ -7,37 +7,56 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <div class="container">
-        <nav>
-          <div class="brand">PataKazi</div>
-          <div class="nav-links"></div>
-        </nav>
-      </div>
-    </header>
-    <main class="container section">
-      <h2 class="mb-2">Administration console</h2>
-      <div class="grid grid-2">
-        <section class="card">
-          <div class="card-body">
-            <h3>Pending postings</h3>
-            <div id="pendingJobs">Loading...</div>
-          </div>
-        </section>
-        <section class="card">
-          <div class="card-body">
-            <h3>Platform analytics</h3>
-            <div id="analytics">Loading...</div>
-          </div>
-        </section>
-      </div>
-    </main>
+    <div class="shell">
+      <aside class="side-nav">
+        <div class="brand">PataKazi</div>
+        <p class="side-tagline">Manage the platform.</p>
+        <a href="#pending">✅ Verify vacancies</a>
+        <a href="#analytics">📊 Monitor activity</a>
+        <a href="jobs.html">💼 View live board</a>
+        <div class="side-footer">
+          <button class="side-link" onclick="logout()">🚪 Logout</button>
+        </div>
+      </aside>
+
+      <main class="dash-content">
+        <div class="welcome-box">
+          <h1>Admin dashboard</h1>
+          <p class="muted">Review pending postings and keep an eye on platform activity.</p>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-box"><h2 id="statSeekers">—</h2><p>Job seeker profiles</p></div>
+          <div class="stat-box"><h2 id="statPending">—</h2><p>Pending vacancies</p></div>
+          <div class="stat-box"><h2 id="statLive">—</h2><p>Approved &amp; live</p></div>
+        </div>
+
+        <div class="grid grid-2">
+          <section class="card" id="pending">
+            <div class="card-body">
+              <h3>Pending postings</h3>
+              <div id="pendingJobs">Loading...</div>
+            </div>
+          </section>
+          <section class="card" id="analytics">
+            <div class="card-body">
+              <h3>Platform analytics</h3>
+              <div id="analyticsDetail">Loading...</div>
+              <div class="spacer"></div>
+              <a class="btn btn-secondary" href="jobs.html">View live board</a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabaseClient.js"></script>
     <script src="app.js"></script>
     <script>
       async function refreshPending() {
         const jobs = await getJobs('pending');
+        document.getElementById('statPending').textContent = jobs.length;
         document.getElementById('pendingJobs').innerHTML = jobs.length ? jobs.map(job => `
           <article class="app-card mb-1">
             <h4>${job.title}</h4>
@@ -55,13 +74,16 @@
           getJobs(null), // admin RLS policy allows reading all statuses
           getSeekers(1000)
         ]);
-        document.getElementById('analytics').innerHTML = `
+        const approved = allJobs.filter(j => j.status === 'approved').length;
+
+        document.getElementById('statSeekers').textContent = seekers.length;
+        document.getElementById('statLive').textContent = approved;
+
+        document.getElementById('analyticsDetail').innerHTML = `
           <p><strong>${seekers.length}</strong> job seeker profiles</p>
           <p><strong>${allJobs.length}</strong> total vacancies (all statuses)</p>
-          <p><strong>${allJobs.filter(j => j.status === 'approved').length}</strong> approved &amp; live</p>
+          <p><strong>${approved}</strong> approved &amp; live</p>
           <p><strong>${allJobs.filter(j => j.status === 'pending').length}</strong> awaiting review</p>
-          <div class="spacer"></div>
-          <a class="btn btn-secondary" href="jobs.html">View live board</a>
         `;
       }
 
