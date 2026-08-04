@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PataKazi Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="left-side">
+
+            <img src="d2.jpg" alt="PataKazi Logo">
+
+            <h2>Your journey to success starts here</h2>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right-side">
+
+            <div class="login-box">
+
+                <h1>Welcome Back!</h1>
+
+                <p>Sign in to continue.</p>
+
+                <form id="loginForm">
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Username or Email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        required
+                    >
+
+                    <button type="submit" class="login-btn">
+                        LOGIN
+                    </button>
+
+                </form>
+
+                <a href="#" class="forgot">
+                    Forgot password?
+                </a>
+
+                <p class="signup-text">
+
+                    Don't have an account?
+
+                    <a href="signup.html">
+                        Sign up
+                    </a>
+
+                </p>
+
+                <button class="google-btn">
+                    Log in with Google
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+
+const supabaseUrl = "https://fcylzerkxyaiafcosgow.supabase.co";
+const supabaseKey = "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
+
+const client = window.supabase.createClient(
+    supabaseUrl,
+    supabaseKey
+);
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    const { data, error } = await client
+        .from("Users")
+        .select("*")
+        .eq("email", email)
+        .eq("password", password)
+        .single();
+
+    if (error || !data) {
+
+        alert("Invalid username or password");
+
+        return;
+
+    }
+
+    if (data.role === "job seeker") {
+
+        window.location.href = "jobseeker dashboard.html";
+
+    }
+
+    else if (data.role === "employer") {
+
+        window.location.href = "employer dashboard.html";
+
+    }
+
+    else if (data.role === "admin") {
+
+        window.location.href = "admin.html";
+
+    }
+
+});
+
+    </script>
+</body>
+
+</html>
