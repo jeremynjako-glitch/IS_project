@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PataKazi | Job Seeker Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="side-nav">
+        <img src="d3.jpg" alt="PataKazi Logo" class="sidebar-logo">
+        <div class="brand">PataKazi</div>
+        <p class="side-tagline">Find your next opportunity.</p>
+        <a href="profile.html">👤 Profile</a>
+        <a href="jobs.html">🔍 Search jobs</a>
+        <a href="#recommendations">⭐ View matches</a>
+        <a href="#tracker">📋 Track applications</a>
+        <div class="side-footer">
+          <button class="side-link" onclick="logout()">🚪 Logout</button>
+        </div>
+      </aside>
+
+      <main class="dash-content">
+        <div class="welcome-box">
+          <h1 id="welcomeHeading">Welcome back!</h1>
+          <p class="muted">Your profile is matched against current vacancies using real skill overlap.</p>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-box"><h2 id="statApplications">—</h2><p>Applications</p></div>
+          <div class="stat-box"><h2 id="statMatches">—</h2><p>Matches ≥ 50%</p></div>
+          <div class="stat-box"><h2 id="statVacancies">—</h2><p>Open vacancies</p></div>
+        </div>
+
+        <div class="grid grid-3 mb-2">
+          <div class="card"><div class="card-body">
+            <h3>Profile</h3>
+            <p class="muted">Keep your skills and experience current.</p>
+            <a class="btn btn-primary" href="profile.html">Open</a>
+          </div></div>
+          <div class="card"><div class="card-body">
+            <h3>Search jobs</h3>
+            <p class="muted">Browse and filter all open vacancies.</p>
+            <a class="btn btn-primary" href="jobs.html">Open</a>
+          </div></div>
+          <div class="card"><div class="card-body">
+            <h3>Track applications</h3>
+            <p class="muted">See the status of everything you've applied to.</p>
+            <a class="btn btn-primary" href="#tracker">Open</a>
+          </div></div>
+        </div>
+
+        <div class="grid grid-2">
+          <section class="card" id="recommendations">
+            <div class="card-body">
+              <h3>Recommended matches</h3>
+              <div id="recList">Loading...</div>
+            </div>
+          </section>
+          <section class="card" id="tracker">
+            <div class="card-body">
+              <h3>Application tracker</h3>
+              <div id="trackerList">Loading...</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="app.js"></script>
+    <script>
+      let currentUser = null;
+
+      async function refreshTracker() {
+        const seekerApps = await getApplicationsForSeeker(currentUser.id);
+        document.getElementById('statApplications').textContent = seekerApps.length;
+        document.getElementById('trackerList').innerHTML = seekerApps.length ? seekerApps.map(app => `
+          <article class="app-card mb-1">
+            <h4>${app.jobs?.title ?? 'Job removed'}</h4>
+            <p class="job-meta">${app.jobs?.company ?? ''}</p>
+            <p>Status: <strong>${app.status}</strong></p>
+            <p class="small">Applied ${app.applied_at}</p>
+          </article>`
+        ).join('') : '<p class="muted">You haven\'t applied to any roles yet.</p>';
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        currentUser = await requireAuth(['seeker']);
+        if (!currentUser) return;
+
+        document.getElementById('welcomeHeading').textContent = `Welcome back, ${currentUser.name || 'there'}!`;
+
+        const approvedJobs = await getJobs('approved');
+        const recommendations = approvedJobs
+          .map(job => ({ ...job, match: computeMatchPercentage(currentUser.skills || [], job.required_skills || []) }))
+          .sort((a, b) => b.match - a.match);
+
+        document.getElementById('statVacancies').textContent = approvedJobs.length;
+        document.getElementById('statMatches').textContent = recommendations.filter(j => j.match >= 50).length;
+
+        document.getElementById('recList').innerHTML = recommendations.slice(0, 3).map(job => `
+          <article class="app-card mb-1">
+            <h4>${job.title}</h4>
+            <p class="job-meta">${job.company} • ${job.location}</p>
+            <p>${job.description}</p>
+            <span class="match-badge">${job.match}% match</span>
+            <div class="spacer"></div>
+            <button class="btn btn-primary" onclick="applyNow(${job.id}, this)">Apply now</button>
+          </article>
+        `).join('') || '<p class="muted">No approved vacancies match your skills yet.</p>';
+
+        await refreshTracker();
+      });
+
+      async function applyNow(jobId, btn) {
+        btn.disabled = true;
+        btn.textContent = 'Applying...';
+        const { error } = await applyToJob(jobId, currentUser.id);
+        if (error) {
+          btn.textContent = error.code === '23505' ? 'Already applied' : 'Error — try again';
+          return;
+        }
+        btn.textContent = 'Applied ✓';
+        await refreshTracker();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PataKazi | Employer Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="side-nav">
+        <img src="d3.jpg" alt="PataKazi Logo" class="sidebar-logo">
+        <div class="brand">PataKazi</div>
+        <p class="side-tagline">Manage vacancies and candidates.</p>
+        <a href="profile.html">🏢 Company profile</a>
+        <a href="#post">📢 Post vacancy</a>
+        <a href="#postings">📝 Your postings</a>
+        <a href="#candidates">👥 Candidates</a>
+        <div class="side-footer">
+          <button class="side-link" onclick="logout()">🚪 Logout</button>
+        </div>
+      </aside>
+
+      <main class="dash-content">
+        <div class="welcome-box">
+          <h1>Employer dashboard</h1>
+          <p class="muted">Post vacancies and find candidates that match your required skills.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <section class="card" id="post">
+            <div class="card-body">
+              <h3>Post a vacancy</h3>
+              <form id="jobForm">
+                <div class="form-grid">
+                  <div>
+                    <label>Title</label>
+                    <input id="title" required />
+                  </div>
+                  <div>
+                    <label>Location</label>
+                    <input id="location" required />
+                  </div>
+                  <div style="grid-column: 1 / -1;">
+                    <label>Description</label>
+                    <textarea id="description" required></textarea>
+                  </div>
+                  <div>
+                    <label>Required skills</label>
+                    <input id="requiredSkills" placeholder="HTML, CSS" />
+                  </div>
+                  <div>
+                    <label>Salary</label>
+                    <input id="salary" />
+                  </div>
+                </div>
+                <div class="spacer"></div>
+                <button class="btn btn-primary" type="submit">Save vacancy</button>
+                <p id="jobMessage" class="mt-1 muted"></p>
+              </form>
+              <div class="divider"></div>
+              <h4 class="mb-1" id="postings">Your postings</h4>
+              <div id="myJobs">Loading...</div>
+            </div>
+          </section>
+          <section class="card" id="candidates">
+            <div class="card-body">
+              <h3>Candidates</h3>
+              <div id="candidateList">Loading...</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="app.js"></script>
+    <script>
+      let currentUser = null;
+
+      async function refreshMyJobs() {
+        const myJobs = await getJobsForEmployer(currentUser.id);
+        document.getElementById('myJobs').innerHTML = myJobs.length ? myJobs.map(job => `
+          <article class="app-card mb-1">
+            <h4>${job.title} <span class="pill" style="margin-left:.4rem;">${job.status}</span></h4>
+            <p class="job-meta">${job.location} • ${job.salary || ''}</p>
+          </article>
+        `).join('') : '<p class="muted">You haven\'t posted any vacancies yet.</p>';
+      }
+
+      async function refreshCandidates() {
+        // Simple recommendation view: rank all job-seeker profiles against
+        // this employer's most recent approved vacancy's required skills.
+        const myJobs = await getJobsForEmployer(currentUser.id);
+        const referenceJob = myJobs.find(j => j.status === 'approved') || myJobs[0];
+        const seekers = await getSeekers(20);
+
+        const ranked = seekers.map(s => ({
+          ...s,
+          match: referenceJob ? computeMatchPercentage(s.skills || [], referenceJob.required_skills || []) : 0
+        })).sort((a, b) => b.match - a.match);
+
+        document.getElementById('candidateList').innerHTML = ranked.length ? ranked.slice(0, 5).map(seeker => `
+          <article class="app-card mb-1">
+            <h4>${seeker.name} ${referenceJob ? `<span class="match-badge">${seeker.match}% match</span>` : ''}</h4>
+            <p class="job-meta">${seeker.location || ''}</p>
+            <p>${seeker.bio || ''}</p>
+            <div class="tag-list">${(seeker.skills || []).map(skill => `<span class="badge">${skill}</span>`).join('')}</div>
+          </article>
+        `).join('') : '<p class="muted">No job seeker profiles yet.</p>';
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        currentUser = await requireAuth(['employer']);
+        if (!currentUser) return;
+
+        document.getElementById('jobForm').addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const msg = document.getElementById('jobMessage');
+          msg.textContent = 'Saving...';
+
+          const job = {
+            employer_id: currentUser.id,
+            title: document.getElementById('title').value.trim(),
+            company: currentUser.company || 'Your Company',
+            location: document.getElementById('location').value.trim(),
+            salary: document.getElementById('salary').value.trim(),
+            type: 'Full-time',
+            required_skills: document.getElementById('requiredSkills').value.split(',').map(s => s.trim()).filter(Boolean),
+            description: document.getElementById('description').value.trim(),
+            status: 'pending'
+          };
+
+          const { error } = await createJob(job);
+          if (error) { msg.textContent = error.message; return; }
+
+          msg.textContent = 'Vacancy submitted — awaiting admin approval.';
+          event.target.reset();
+          await refreshMyJobs();
+        });
+
+        await refreshMyJobs();
+        await refreshCandidates();
+      });
+    </script>
+  </body>
+</html>
