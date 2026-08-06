@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Search Jobs</title>
 
     <link rel="stylesheet" href="search.css">
@@ -13,17 +17,13 @@
 
     <div class="container">
 
-        <!-- Sidebar -->
-
         <aside class="sidebar">
 
-            <img src="d3.jpg" alt="PataKazi Logo" class="sidebar-logo">
+            <img src="d3.jpg" alt="Logo" class="logo">
 
-            <h2>Search Jobs</h2>
+            <h2>Job Seeker</h2>
 
-            <p class="sidebar-text">
-                Find opportunities that match your skills.
-            </p>
+            <p>Find your next opportunity.</p>
 
             <a href="../jobseeker dashboard.html">🏠 Dashboard</a>
 
@@ -38,9 +38,8 @@
             <a href="view vacancy.html">💼 View Vacancies</a>
 
             <a href="../IS Project.html">🚪 Logout</a>
-        </aside>
 
-        <!-- Main content -->
+        </aside>
 
         <main class="content">
 
@@ -48,83 +47,50 @@
 
                 <h1>Search Jobs</h1>
 
-                <p>Find your next opportunity.</p>
+                <p>Find opportunities that match your skills.</p>
 
             </div>
-
-            <!-- Search bar -->
 
             <div class="search-bar">
 
-                <input type="text" placeholder="Job title">
+                <input
+                    type="text"
+                    id="titleSearch"
+                    placeholder="Search by title"
+                >
 
-                <input type="text" placeholder="Location">
+                <input
+                    type="text"
+                    id="locationSearch"
+                    placeholder="Search by location"
+                >
 
-                <select>
+                <button onclick="searchJobs()">
 
-                    <option>All Categories</option>
-                    <option>Information Technology</option>
-                    <option>Finance</option>
-                    <option>Marketing</option>
-                    <option>Engineering</option>
+                    Search
 
-                </select>
+                </button>
 
-                <button>Search</button>
+            </div>
+
+            <div id="loader">
+
+                <div class="spinner"></div>
+
+                <p>Loading jobs...</p>
 
             </div>
 
-            <!-- Job cards -->
-
-            <div class="jobs">
-
-                <div class="job-card">
-
-                    <h2>Software Developer</h2>
-
-                    <p><strong>Company:</strong> Safaricom</p>
-
-                    <p><strong>Location:</strong> Nairobi</p>
-
-                    <p><strong>Salary:</strong> KSh 80,000</p>
-
-                    <button>Apply</button>
-
-                </div>
-
-                <div class="job-card">
-
-                    <h2>Business Analyst</h2>
-
-                    <p><strong>Company:</strong> Equity Bank</p>
-
-                    <p><strong>Location:</strong> Nairobi</p>
-
-                    <p><strong>Salary:</strong> KSh 90,000</p>
-
-                    <button>Apply</button>
-
-                </div>
-
-                <div class="job-card">
-
-                    <h2>Network Administrator</h2>
-
-                    <p><strong>Company:</strong> KCB</p>
-
-                    <p><strong>Location:</strong> Mombasa</p>
-
-                    <p><strong>Salary:</strong> KSh 75,000</p>
-
-                   <a href="apply.html" class="apply-button">Apply</a>
-
-                </div>
-
-            </div>
+            <div id="jobs-container"></div>
 
         </main>
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="search.js"></script>
+
 </body>
+
 </html>

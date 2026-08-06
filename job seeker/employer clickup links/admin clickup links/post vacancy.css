@@ -1,0 +1,87 @@
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family: Arial, sans-serif;
+
+}
+
+.container {
+
+    display: flex;
+
+    min-height: 100vh;
+
+}
+
+.sidebar {
+
+    width: 250px;
+
+    background: #0f7c35;
+
+    padding: 20px;
+
+}
+
+.sidebar h2 {
+
+    color: white;
+
+    margin-bottom: 30px;
+
+}
+
+.sidebar a {
+
+    display: block;
+
+    color: white;
+
+    text-decoration: none;
+
+    margin-bottom: 15px;
+
+}
+
+.content {
+
+    flex: 1;
+
+    padding: 40px;
+
+}
+
+form {
+
+    max-width: 500px;
+
+}
+
+input,
+select,
+button {
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin-bottom: 15px;
+
+}
+
+button {
+
+    background: #0f7c35;
+
+    color: white;
+
+    border: none;
+
+    cursor: pointer;
+
+}

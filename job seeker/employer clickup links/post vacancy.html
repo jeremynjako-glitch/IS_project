@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post Vacancy</title>
+
+    <link rel="stylesheet" href="post vacancy.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="sidebar">
+
+            <img src="../d2.jpg" alt="Logo" class="logo">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">Employer Dashboard</p>
+
+            <ul class="menu">
+
+                <li><a href="../employer dashboard.html">Dashboard</a></li>
+
+                <li><a href="create profile.html">Create Profile</a></li>
+
+                <li><a href="update profile.html">Update Profile</a></li>
+
+                <li><a href="post vacancy.html">Post Vacancy</a></li>
+
+                <li><a href="edit vacancy.html">Edit Vacancy</a></li>
+
+                <li><a href="view candidates.html">View Candidates</a></li>
+
+                <li><a href="send decision.html">Send Decision</a></li>
+
+                <li><a href="../IS Project.html">Logout</a></li>
+
+            </ul>
+
+        </div>
+
+        <div class="main-content">
+
+            <div class="header">
+
+                <h1>Post Vacancy</h1>
+
+            </div>
+
+            <div class="form-container">
+
+                <form id="vacancyForm">
+
+                    <label>Job Title</label>
+                    <input type="text" id="title" required>
+
+                    <label>Company</label>
+                    <input type="text" id="company" required>
+
+                    <label>Location</label>
+                    <input type="text" id="location" required>
+
+                    <label>Status</label>
+
+                    <select id="status">
+
+                        <option value="Open">Open</option>
+                        <option value="Closed">Closed</option>
+
+                    </select>
+
+                    <button type="submit">
+
+                        Post Vacancy
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+    <script src="post vacancy.js"></script>
+
+</body>
+
+</html>

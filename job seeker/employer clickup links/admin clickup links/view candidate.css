@@ -1,0 +1,125 @@
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family: Arial, sans-serif;
+
+}
+
+.container {
+
+    display: flex;
+
+    min-height: 100vh;
+
+}
+
+.sidebar {
+
+    width: 250px;
+
+    background: #0f7c35;
+
+    padding: 20px;
+
+}
+
+.sidebar h2 {
+
+    color: white;
+
+    margin-bottom: 30px;
+
+}
+
+.sidebar a {
+
+    display: block;
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 12px;
+
+    margin-bottom: 10px;
+
+}
+
+.sidebar a:hover {
+
+    background: #0b5f28;
+
+}
+
+.content {
+
+    flex: 1;
+
+    padding: 30px;
+
+}
+
+.card {
+
+    background: white;
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+}
+
+.card h2 {
+
+    margin-bottom: 10px;
+
+}
+
+.card p {
+
+    margin-bottom: 10px;
+
+}
+
+.accept-btn {
+
+    background: green;
+
+    color: white;
+
+    border: none;
+
+    padding: 10px 15px;
+
+    margin-right: 10px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+}
+
+.reject-btn {
+
+    background: red;
+
+    color: white;
+
+    border: none;
+
+    padding: 10px 15px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+}

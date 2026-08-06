@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PataKazi Admin Dashboard</title>
+
+    <title>Admin Dashboard</title>
 
     <link rel="stylesheet" href="admin.css">
 
@@ -12,113 +16,85 @@
 <body>
 
     <div class="container">
-
         <aside class="sidebar">
 
-            <img src="d3.jpg" alt="PataKazi Logo" class="sidebar-logo">
+            <h2>Admin Dashboard</h2>
 
-            <h2>Welcome Back, Admin!</h2>
+            <a href="employer clickup links/admin clickup links/post vacancy.html">
+                ➕ Create Vacancy
+            </a>
 
-            <p class="sidebar-text">
-                Manage the PataKazi platform.
-            </p>
+            <a href="employer clickup links/admin clickup links/view candidate.html">
+                👨‍💼 View Candidates
+            </a>
 
-            <a href="#">✅ Verify Vacancies</a>
+            <a href="#" onclick="loadUsers()">
+                👥 Users
+            </a>
 
-            <a href="#">👥 Manage Users</a>
+            <a href="#" onclick="loadVacancies()">
+                💼 Vacancies
+            </a>
 
-            <a href="#">📊 Monitor Activity</a>
-
-            <a href="#">📄 Generate Reports</a>
-
-            <a href="#">⚙️ System Settings</a>
-
-            <a href="#">🚪 Logout</a>
+            <a href="IS Project.html">
+                🚪 Logout
+            </a>
 
         </aside>
 
+  
+
+
         <main class="content">
 
-            <div class="welcome-box">
-
-                <h1>Admin Dashboard</h1>
-
-                <p>Manage users, vacancies and monitor the system.</p>
-
-            </div>
-
-            <div class="search-bar">
-
-                <input type="text" placeholder="Search users">
-
-                <input type="text" placeholder="Search vacancies">
-
-                <button>Search</button>
-
-            </div>
+            <h1>Administrator Panel</h1>
 
             <div class="stats">
 
-                <div class="stat-box">
-                    <h2>1,250</h2>
-                    <p>Registered Users</p>
+                <div class="stat-card">
+
+                    <h2 id="total-users">0</h2>
+
+                    <p>Total Users</p>
+
                 </div>
 
-                <div class="stat-box">
-                    <h2>87</h2>
-                    <p>Pending Vacancies</p>
+                <div class="stat-card">
+
+                    <h2 id="total-vacancies">0</h2>
+
+                    <p>Total Vacancies</p>
+
                 </div>
 
-                <div class="stat-box">
-                    <h2>356</h2>
-                    <p>Active Employers</p>
+                <div class="stat-card">
+
+                    <h2 id="total-applications">0</h2>
+
+                    <p>Total Applications</p>
+
                 </div>
 
-            </div>
+                <div class="stat-card">
 
-            <div class="dashboard">
+                    <h2 id="accepted-applications">0</h2>
 
-                <div class="card">
-                    <h3>Verify Vacancies</h3>
-                    <p>Approve or reject vacancies.</p>
-                    <button>Open</button>
-                </div>
+                    <p>Accepted Applications</p>
 
-                <div class="card">
-                    <h3>Manage Users</h3>
-                    <p>Edit, suspend or remove users.</p>
-                    <button>Open</button>
-                </div>
-
-                <div class="card">
-                    <h3>Monitor Activity</h3>
-                    <p>Track system activity.</p>
-                    <button>Open</button>
-                </div>
-
-                <div class="card">
-                    <h3>Generate Reports</h3>
-                    <p>Create system reports.</p>
-                    <button>Open</button>
-                </div>
-
-                <div class="card">
-                    <h3>System Settings</h3>
-                    <p>Manage platform settings.</p>
-                    <button>Open</button>
-                </div>
-
-                <div class="card">
-                    <h3>View Logs</h3>
-                    <p>View all system logs.</p>
-                    <button>Open</button>
                 </div>
 
             </div>
+
+            <div id="content-box"></div>
 
         </main>
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="admin.js"></script>
+
 </body>
+
 </html>

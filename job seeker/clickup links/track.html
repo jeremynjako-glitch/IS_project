@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Track Applications</title>
 
     <link rel="stylesheet" href="track.css">
@@ -13,19 +17,17 @@
 
     <div class="container">
 
-        <!-- Sidebar -->
-
         <aside class="sidebar">
 
-            <img src="d3.jpg" alt="PataKazi Logo" class="sidebar-logo">
+            <img src="d3.jpg" alt="Logo" class="sidebar-logo">
 
             <h2>Track Applications</h2>
 
             <p class="sidebar-text">
-                Monitor the progress of your applications.
+                View your job applications.
             </p>
 
-             <a href="../jobseeker dashboard.html">🏠 Dashboard</a>
+            <a href="../jobseeker dashboard.html">🏠 Dashboard</a>
 
             <a href="create profile.html">👤 Create Profile</a>
 
@@ -41,75 +43,45 @@
 
         </aside>
 
-        <!-- Main Content -->
-
         <main class="content">
 
             <div class="welcome-box">
 
                 <h1>My Applications</h1>
 
-                <p>Track all your submitted applications.</p>
+                <p>Track the progress of your applications.</p>
 
             </div>
 
-            <table>
+            <div id="loader">
 
-                <tr>
+                <div class="spinner"></div>
 
-                    <th>Job Title</th>
+                <p>Loading applications...</p>
 
-                    <th>Company</th>
+            </div>
 
-                    <th>Date Applied</th>
+            <table id="applicationsTable">
 
-                    <th>Status</th>
+                <thead>
 
-                    <th>Action</th>
+                    <tr>
 
-                </tr>
+                        <th>Job Title</th>
 
-                <tr>
+                        <th>Company</th>
 
-                    <td>Software Developer</td>
+                        <th>Date Applied</th>
 
-                    <td>Safaricom</td>
+                        <th>Status</th>
 
-                    <td>01/08/2026</td>
+                    </tr>
 
-                    <td class="pending">Pending</td>
+                </thead>
 
-                    <td><button>View</button></td>
+                <tbody id="tableBody">
 
-                </tr>
-
-                <tr>
-
-                    <td>Business Analyst</td>
-
-                    <td>Equity Bank</td>
-
-                    <td>28/07/2026</td>
-
-                    <td class="accepted">Accepted</td>
-
-                    <td><button>View</button></td>
-
-                </tr>
-
-                <tr>
-
-                    <td>Network Administrator</td>
-
-                    <td>KCB</td>
-
-                    <td>25/07/2026</td>
-
-                    <td class="rejected">Rejected</td>
-
-                    <td><button>View</button></td>
-
-                </tr>
+                </tbody>
 
             </table>
 
@@ -117,5 +89,10 @@
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="track.js"></script>
+
 </body>
+
 </html>

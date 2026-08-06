@@ -49,9 +49,7 @@
 
                 <h1>Create Your Profile</h1>
 
-                <p>
-                    Fill in your information to help employers find you.
-                </p>
+                <p>Fill in your information to help employers find you.</p>
 
             </div>
 
@@ -63,7 +61,7 @@
 
                         <label>First Name</label>
 
-                        <input type="text" id="firstName">
+                        <input type="text" id="firstName" required>
 
                     </div>
 
@@ -71,7 +69,7 @@
 
                         <label>Last Name</label>
 
-                        <input type="text" id="lastName">
+                        <input type="text" id="lastName" required>
 
                     </div>
 
@@ -83,7 +81,7 @@
 
                         <label>Email</label>
 
-                        <input type="email" id="email">
+                        <input type="email" id="email" required>
 
                     </div>
 
@@ -91,7 +89,7 @@
 
                         <label>Phone Number</label>
 
-                        <input type="text" id="phoneNumber">
+                        <input type="text" id="phoneNumber" required>
 
                     </div>
 
@@ -137,70 +135,22 @@
 
             </form>
 
+            <div id="loader">
+
+                <div class="spinner"></div>
+
+                <p>Saving profile...</p>
+
+            </div>
+
         </main>
 
     </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    const supabaseUrl = "https://fcylzerkxyaiafcosgow.supabase.co";
+    <script src="profile.js"></script>
 
-    const supabaseKey = "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
-
-    const client = supabase.createClient(
-        supabaseUrl,
-        supabaseKey
-    );
-
-    document
-        .getElementById("profileForm")
-        .addEventListener("submit", async function (event) {
-
-            event.preventDefault();
-
-            const firstName =
-                document.getElementById("firstName").value;
-
-            const lastName =
-                document.getElementById("lastName").value;
-
-            const phoneNumber =
-                document.getElementById("phoneNumber").value;
-
-            const educationLevel =
-                document.getElementById("educationLevel").value;
-
-            const { data, error } = await client
-                .from("Job Seekers")
-                .insert([
-                    {
-                        firstName: firstName,
-                        lastName: lastName,
-                        phoneNumber: phoneNumber,
-                        educationLevel: educationLevel
-                    }
-                ]);
-
-            if (error) {
-
-                alert("Error: " + error.message);
-
-                console.log(error);
-
-            } else {
-
-                alert("Profile saved successfully!");
-
-                console.log(data);
-
-            }
-
-        });
-
-</script>
-
-</body> 
+</body>
 
 </html>
-

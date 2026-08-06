@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PataKazi Sign Up</title>
+
+    <link rel="stylesheet" href="signup.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Left side -->
+
+        <div class="left-side">
+
+            <img src="d2.jpg" alt="PataKazi Logo">
+
+            <h2>Your journey to success starts here</h2>
+
+        </div>
+
+        <!-- Right side -->
+
+        <div class="right-side">
+
+            <div class="signup-box">
+
+                <h1>Create Account</h1>
+
+                <p>Join PataKazi today.</p>
+
+                <form id="signupForm">
+
+                    <input
+                        type="text"
+                        id="firstName"
+                        placeholder="First name"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="lastName"
+                        placeholder="Last name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm password"
+                        required
+                    >
+
+                    <select id="role" required>
+
+                        <option value="">Select role</option>
+
+                        <option value="job seeker">
+                            Job Seeker
+                        </option>
+
+                        <option value="employer">
+                            Employer
+                        </option>
+
+                    </select>
+
+                    <button type="submit">
+                        SIGN UP
+                    </button>
+
+                </form>
+
+                <p class="login-link">
+
+                    Already have an account?
+
+                    <a href="IS Project.html">
+                        Login
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="success-message" class="success-message" style="display:none;">
+
+        <h3>✅ Registration successful!</h3>
+
+        <p>Redirecting...</p>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+
+        const supabaseUrl = "https://fcylzerkxyaiafcosgow.supabase.co";
+
+        const supabaseKey = "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
+
+        const client = window.supabase.createClient(
+            supabaseUrl,
+            supabaseKey
+        );
+
+        document.getElementById("signupForm").addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const firstName = document
+                    .getElementById("firstName")
+                    .value
+                    .trim();
+
+                const lastName = document
+                    .getElementById("lastName")
+                    .value
+                    .trim();
+
+                const email = document
+                    .getElementById("email")
+                    .value
+                    .trim();
+
+                const password = document
+                    .getElementById("password")
+                    .value;
+
+                const confirmPassword = document
+                    .getElementById("confirmPassword")
+                    .value;
+
+                const role = document
+                    .getElementById("role")
+                    .value
+                    .trim();
+
+                if (password !== confirmPassword) {
+
+                    alert("Passwords do not match");
+
+                    return;
+
+                }
+
+                const { data: userData, error: userError } = await client
+
+                    .from("Users")
+
+                    .insert([
+
+                        {
+
+                            firstName: firstName,
+
+                            lastName: lastName,
+
+                            email: email,
+
+                            password: password,
+
+                            role: role,
+
+                            registrationDate: new Date()
+                                .toISOString()
+                                .split("T")[0]
+
+                        }
+
+                    ])
+
+                    .select()
+
+                    .single();
+
+                if (userError) {
+
+                    alert(userError.message);
+
+                    console.log(userError);
+
+                    return;
+
+                }
+
+                const userId = userData.userId;
+
+                localStorage.setItem("userId", userId);
+
+                localStorage.setItem("role", role);
+
+                if (role === "job seeker") {
+
+                 const { data: seekerData, error: seekerError } = await client
+
+    .from("Job Seekers")
+
+    .insert([
+
+        {
+            userId: userId,
+            firstName: firstName,
+            lastName: lastName,
+            email: email,
+            phoneNumber: 0,
+            educationLevel: "",
+            location: "",
+            skills: "",
+            experience: ""
+        }
+
+    ])
+
+    .select()
+
+    .single();
+
+if (seekerError) {
+
+    alert(seekerError.message);
+
+    console.log(seekerError);
+
+    return;
+
+}
+
+localStorage.setItem("seekerId", seekerData.seekerId);
+
+                    if (seekerError) {
+
+                        alert(seekerError.message);
+
+                        console.log(seekerError);
+
+                        return;
+
+                    }
+
+                    document.getElementById(
+                        "success-message"
+                    ).style.display = "block";
+
+                    setTimeout(function () {
+
+                        window.location.href =
+                            "jobseeker dashboard.html";
+
+                    }, 2000);
+
+                }
+
+                else if (role === "employer") {
+
+                    const { error: employerError } = await client
+
+                        .from("Employers")
+
+                        .insert([
+
+                            {
+
+                                userId: userId,
+
+                                companyName: "",
+
+                                industryType: "",
+
+                                companywebsite: "",
+
+                                companyDescription: ""
+
+                            }
+
+                        ]);
+
+                    if (employerError) {
+
+                        alert(employerError.message);
+
+                        console.log(employerError);
+
+                        return;
+
+                    }
+
+                    document.getElementById(
+                        "success-message"
+                    ).style.display = "block";
+
+                    setTimeout(function () {
+
+                        window.location.href =
+                            "employer dashboard.html";
+
+                    }, 2000);
+
+                }
+
+            }
+
+        );
+
+    </script>
+
+</body>
+
+</html>
