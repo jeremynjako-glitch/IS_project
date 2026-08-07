@@ -82,60 +82,170 @@
         </div>
 
     </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <script>
 
-const supabaseUrl = "https://fcylzerkxyaiafcosgow.supabase.co";
-const supabaseKey = "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
+        const supabaseUrl = "https://fcylzerkxyaiafcosgow.supabase.co";
 
-const client = window.supabase.createClient(
-    supabaseUrl,
-    supabaseKey
-);
+        const supabaseKey = "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
 
-document.getElementById("loginForm").addEventListener("submit", async (event) => {
+        const client = window.supabase.createClient(
+            supabaseUrl,
+            supabaseKey
+        );
 
-    event.preventDefault();
+        document.getElementById("loginForm").addEventListener(
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value.trim();
+            "submit",
 
-    const { data, error } = await client
-        .from("Users")
-        .select("*")
-        .eq("email", email)
-        .eq("password", password)
-        .single();
+            async function (event) {
 
-    if (error || !data) {
+                event.preventDefault();
 
-        alert("Invalid username or password");
+                const email = document
+                    .getElementById("email")
+                    .value
+                    .trim();
 
-        return;
+                const password = document
+                    .getElementById("password")
+                    .value
+                    .trim();
 
-    }
+                const { data: user, error: userError } = await client
 
-    if (data.role === "job seeker") {
+                    .from("Users")
 
-        window.location.href = "jobseeker dashboard.html";
+                    .select("*")
 
-    }
+                    .eq("email", email)
 
-    else if (data.role === "employer") {
+                    .eq("password", password)
 
-        window.location.href = "employer dashboard.html";
+                    .single();
 
-    }
+                if (userError || !user) {
 
-    else if (data.role === "admin") {
+                    alert("Invalid username or password");
 
-        window.location.href = "admin.html";
+                    console.log(userError);
 
-    }
+                    return;
 
-});
+                }
+
+                console.log("User found:", user);
+
+                console.log("Role:", user.role);
+
+                localStorage.setItem(
+
+                    "userId",
+
+                    user.userId
+
+                );
+
+                localStorage.setItem(
+
+                    "role",
+
+                    user.role.trim()
+
+                );
+
+                console.log("Logged-in user:", user);
+
+                if (user.role.trim() === "job seeker") {
+
+                    const { data: seekers, error } = await client
+
+                        .from("Job Seekers")
+
+                        .select("*");
+
+                    if (error) {
+
+                        console.log(error);
+
+                        return;
+
+                    }
+
+                    const seeker = seekers.find(
+
+                        s => Number(s.userId) === Number(user.userId)
+
+                    );
+
+                    if (!seeker) {
+
+                        console.log(
+
+                            "Could not find userId " +
+
+                            user.userId
+
+                        );
+
+                        return;
+
+                    }
+
+                    localStorage.setItem(
+
+                        "seekerId",
+
+                        seeker.seekerId
+
+                    );
+
+                    window.location.href =
+
+                        "jobseeker dashboard.html";
+
+                }
+
+                else if (user.role.trim() === "employer") {
+
+                    console.log(
+
+                        "Employer login successful"
+
+                    );
+
+                    window.location.href =
+
+                        "employer dashboard.html";
+
+                }
+
+                else if (user.role.trim() === "admin") {
+
+                    window.location.href =
+
+                        "admin.html";
+
+                }
+
+                else {
+
+                    alert(
+
+                        "Unknown role: " + user.role
+
+                    );
+
+                }
+
+            }
+
+        );
 
     </script>
+
 </body>
 
 </html>

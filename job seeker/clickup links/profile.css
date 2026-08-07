@@ -82,56 +82,226 @@ form {
     gap: 20px;
 }
 
-.input-group {
-    flex: 1;
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family: Arial, sans-serif;
+
+}
+
+body {
+
+    background-color: #f5fff5;
+
+}
+
+.container {
+
+    display: flex;
+
+    min-height: 100vh;
+
+}
+
+.sidebar {
+
+    width: 280px;
+
+    background: #198754;
+
+    padding: 25px;
+
+}
+
+.logo {
+
+    width: 100%;
+
+    height: 120px;
+
+    object-fit: contain;
+
     margin-bottom: 20px;
+
+}
+
+.sidebar h2,
+
+.sidebar a {
+
+    color: white;
+
+}
+
+.sidebar a {
+
+    display: block;
+
+    text-decoration: none;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    margin-bottom: 10px;
+
+}
+
+.sidebar a:hover {
+
+    background: #146c43;
+
+}
+
+.content {
+
+    flex: 1;
+
+    padding: 30px;
+
+}
+
+.welcome-box {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+.welcome-box h1 {
+
+    color: #198754;
+
+}
+
+.row {
+
+    display: flex;
+
+    gap: 20px;
+
+}
+
+.input-group {
+
+    flex: 1;
+
+    margin-bottom: 20px;
+
 }
 
 .input-group label {
+
     display: block;
+
     margin-bottom: 8px;
-    font-weight: bold;
+
 }
 
 .input-group input,
+
 .input-group textarea {
+
     width: 100%;
+
     padding: 12px;
-    border: 1px solid #cccccc;
+
+    border: 1px solid #ccc;
+
     border-radius: 8px;
+
 }
 
 textarea {
+
     min-height: 120px;
-    resize: vertical;
+
 }
 
 .save-btn {
+
     width: 100%;
+
     padding: 15px;
+
     border: none;
+
     border-radius: 8px;
-    background-color: #1b8f3f;
+
+    background: #198754;
+
     color: white;
-    font-size: 16px;
+
     cursor: pointer;
+
 }
 
 .save-btn:hover {
-    background-color: #146c2f;
+
+    background: #146c43;
+
+}
+
+#loader {
+
+    display: none;
+
+    text-align: center;
+
+    margin-top: 20px;
+
+}
+
+.spinner {
+
+    width: 40px;
+
+    height: 40px;
+
+    border: 5px solid #ddd;
+
+    border-top: 5px solid #198754;
+
+    border-radius: 50%;
+
+    animation: spin 1s linear infinite;
+
+    margin: auto;
+
+}
+
+@keyframes spin {
+
+    100% {
+
+        transform: rotate(360deg);
+
+    }
+
 }
 
 @media (max-width: 768px) {
 
     .container {
-        flex-direction: column;
-    }
 
-    .sidebar {
-        width: 100%;
+        flex-direction: column;
+
     }
 
     .row {
+
         flex-direction: column;
+
     }
+
 }

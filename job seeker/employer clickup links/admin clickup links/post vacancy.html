@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Vacancy</title>
+
+    <link rel="stylesheet" href="post vacancy.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+
+            <h2>Admin Dashboard</h2>
+
+            <a href="../../admin.html">🏠 Dashboard</a>
+
+            <a href="post vacancy.html">➕ Create Vacancy</a>
+
+
+            <a href="../IS Project.html">🚪 Logout</a>
+
+        </aside>
+
+        <main class="content">
+
+            <h1>Create Vacancy</h1>
+
+            <form id="vacancyForm">
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Job title"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="company"
+                    placeholder="Company"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Location"
+                    required
+                >
+
+                <select id="status">
+
+                    <option value="Open">Open</option>
+
+                    <option value="Closed">Closed</option>
+
+                </select>
+
+                <button type="submit">
+
+                    Create Vacancy
+
+                </button>
+
+            </form>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="post vacancy.js"></script>
+
+</body>
+
+</html>
