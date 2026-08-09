@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Vacancies</title>
+
+    <link rel="stylesheet" href="../../admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="manage vacancies.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+
+            <img src="d3.jpg" alt="Logo" class="logo">
+
+            <h2>PataKazi Admin</h2>
+
+            
+            <a href="../../admin.html">🏠 Dashboard</a>
+
+            <a href="manage users.html">👥 Manage Users</a>
+
+            <a href="manage vacancies.html">💼 Manage Vacancies</a>
+
+            <a href="view applications.html">📋 View Applications</a>
+
+            <a href="manage employers.html">🏢 Employers</a>
+
+            <a href="manage jobseekers.html">👤 Job Seekers</a>
+
+            <a href="reports.html">📊 Reports</a>
+
+            <a href="activity.html">System Activity</a>
+
+            <a href="../../IS Project.html">🚪 Logout</a>
+
+
+        </aside>
+
+        <main class="content">
+
+            <div class="welcome-box">
+
+                <h1>Manage Vacancies</h1>
+
+                <p>View, edit, and delete vacancies.</p>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Company</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="vacancies-table">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

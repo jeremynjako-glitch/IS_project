@@ -1,248 +1,81 @@
 const supabaseUrl = "https://fcylzerkxyaiafcosgow.supabase.co";
 
-const supabaseKey =
-    "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
+const supabaseKey = "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
 
 const client = supabase.createClient(
     supabaseUrl,
     supabaseKey
 );
 
-// LOAD STATISTICS
+async function loadDashboard() {
 
-async function loadStats() {
-
-    const { data: users } = await client
+    // Get all users
+    const { data: users, error: usersError } = await client
         .from("Users")
         .select("*");
 
-    const { data: vacancies } = await client
-        .from("vacancie")
+    if (usersError) {
+        console.error("Users error:", usersError);
+        return;
+    }
+
+    // Get all job seekers
+    const { data: seekers, error: seekersError } = await client
+        .from("Job Seekers")
         .select("*");
 
-    const { data: applications } = await client
-        .from("Job Applications")
+    if (seekersError) {
+        console.error("Job Seekers error:", seekersError);
+    }
+
+    // Get all employers
+    const { data: employers, error: employersError } = await client
+        .from("Employers")
         .select("*");
 
-    const { data: accepted } = await client
-        .from("Job Applications")
-        .select("*")
-        .eq("applicationStatus", "Accepted");
+    if (employersError) {
+        console.error("Employers error:", employersError);
+    }
 
+    // Get all applications
+    const { data: applications, error: applicationsError } = await client
+        .from("Job Application")
+        .select("*");
+
+    if (applicationsError) {
+        console.error("Applications error:", applicationsError);
+    }
+
+    // Update the dashboard cards
     document.getElementById("total-users").textContent =
         users ? users.length : 0;
 
-    document.getElementById("total-vacancies").textContent =
-        vacancies ? vacancies.length : 0;
+    document.getElementById("job-seekers").textContent =
+        seekers ? seekers.length : 0;
 
-    document.getElementById("total-applications").textContent =
+    document.getElementById("employers").textContent =
+        employers ? employers.length : 0;
+
+    document.getElementById("applications").textContent =
         applications ? applications.length : 0;
 
-    document.getElementById("accepted-applications").textContent =
-        accepted ? accepted.length : 0;
-}
+    // Fill the users table
+    const table = document.getElementById("users-table");
 
-// LOAD USERS
+    table.innerHTML = "";
 
-async function loadUsers() {
+    users.forEach(user => {
 
-    const box = document.getElementById("content-box");
-
-    box.innerHTML = "<h2>Loading users...</h2>";
-
-    const { data, error } = await client
-
-        .from("Users")
-
-        .select("*");
-
-    if (error) {
-
-        box.innerHTML = error.message;
-
-        return;
-    }
-
-    box.innerHTML = "";
-
-    data.forEach(user => {
-
-        box.innerHTML += `
-
-            <div class="card">
-
-                <h3>${user.email}</h3>
-
-                <p><strong>Role:</strong> ${user.role}</p>
-
-            </div>
-
+        table.innerHTML += `
+            <tr>
+                <td>${user.userId}</td>
+                <td>${user.email}</td>
+                <td>${user.email}</td>
+                <td>${user.role}</td>
+            </tr>
         `;
-
     });
-
 }
 
-// LOAD VACANCIES
-
-async function loadVacancies() {
-
-    const box = document.getElementById("content-box");
-
-    box.innerHTML = "<h2>Loading vacancies...</h2>";
-
-    const { data, error } = await client
-
-        .from("vacancie")
-
-        .select("*");
-
-    if (error) {
-
-        box.innerHTML = error.message;
-
-        return;
-
-    }
-
-    box.innerHTML = "";
-
-    data.forEach(job => {
-
-        box.innerHTML += `
-
-            <div class="card">
-
-                <h3>${job.title}</h3>
-
-                <p><strong>Company:</strong> ${job.company}</p>
-
-                <p><strong>Location:</strong> ${job.location}</p>
-
-                <p><strong>Status:</strong> ${job.status}</p>
-
-                <button onclick="editVacancy(${job.id})">
-
-                    ✏️ Edit
-
-                </button>
-
-                <button onclick="deleteVacancy(${job.id})">
-
-                    🗑️ Delete
-
-                </button>
-
-            </div>
-
-        `;
-
-    });
-
-}
-
-// EDIT VACANCY
-
-async function editVacancy(id) {
-
-    const newTitle = prompt(
-        "Enter the new title:"
-    );
-
-    if (!newTitle) return;
-
-    const newCompany = prompt(
-        "Enter the new company:"
-    );
-
-    if (!newCompany) return;
-
-    const newLocation = prompt(
-        "Enter the new location:"
-    );
-
-    if (!newLocation) return;
-
-    const newStatus = prompt(
-        "Enter the status (Open or Closed):"
-    );
-
-    if (!newStatus) return;
-
-    const { error } = await client
-
-        .from("vacancie")
-
-        .update({
-
-            title: newTitle,
-
-            company: newCompany,
-
-            location: newLocation,
-
-            status: newStatus
-
-        })
-
-        .eq("id", id);
-
-    if (error) {
-
-        alert(error.message);
-
-        return;
-
-    }
-
-    alert("✅ Vacancy updated successfully!");
-
-    loadVacancies();
-
-}
-
-// DELETE VACANCY
-
-async function deleteVacancy(id) {
-
-    const confirmed = confirm(
-        "Are you sure you want to delete this vacancy?"
-    );
-
-    if (!confirmed) {
-
-        return;
-
-    }
-
-    const { error } = await client
-
-        .from("vacancie")
-
-        .delete()
-
-        .eq("id", id);
-
-    if (error) {
-
-        alert(error.message);
-
-        console.log(error);
-
-        return;
-
-    }
-
-    alert("✅ Vacancy deleted successfully!");
-
-    loadVacancies();
-
-}
-
-// PAGE LOAD
-
-window.onload = function () {
-
-    loadStats();
-
-};
+// Load everything when the page opens
+loadDashboard();

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View Applications</title>
+
+    <link rel="stylesheet" href="../../admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="view applications.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+
+            <img src="d3.jpg" alt="Logo" class="logo">
+
+            <h2>PataKazi Admin</h2>
+
+            <a href="../../admin.html">🏠 Dashboard</a>
+
+            <a href="manage users.html">👥 Manage Users</a>
+
+            <a href="manage vacancies.html">💼 Manage Vacancies</a>
+
+            <a href="view applications.html">📋 View Applications</a>
+
+            <a href="manage employers.html">🏢 Employers</a>
+
+            <a href="manage jobseekers.html">👤 Job Seekers</a>
+
+            <a href="reports.html">📊 Reports</a>
+
+            <a href="../../IS Project.html">🚪 Logout</a>
+
+
+        </aside>
+
+        <main class="content">
+
+            <div class="welcome-box">
+
+                <h1>Applications</h1>
+
+                <p>View and manage all job applications.</p>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Job ID</th>
+                            <th>Seeker ID</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="applications-table">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

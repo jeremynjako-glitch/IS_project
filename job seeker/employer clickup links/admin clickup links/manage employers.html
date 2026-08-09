@@ -17,125 +17,120 @@
 
     <div class="container">
 
-        <!-- Sidebar -->
+        <aside class="sidebar">
 
-        <div class="sidebar">
+            <img src="d3.jpg" alt="Logo" class="logo">
 
-            <img src="d3.jpg" alt="PataKazi Logo" class="logo">
+            <h2>PataKazi Admin</h2>
 
-            <h2>Admin Dashboard</h2>
+            <a href="../../../admin.html">
+                🏠 Dashboard
+            </a>
 
-            <ul>
+            <a href="manage users.html">
+                👥 Manage Users
+            </a>
 
-                <a href="../../admin.html">Back to Admin</a>
+            <a href="manage vacancies.html">
+                💼 Manage Vacancies
+            </a>
 
-                <li><a href="manage users.html">Manage Users</a></li>
+            <a href="view applications.html">
+                📋 View Applications
+            </a>
 
-                <li><a href="verify vacancies.html">Verify Vacancies</a></li>
+            <a href="manage employers.html" class="active">
+                🏢 Employers
+            </a>
 
-                <li><a href="manage employers.html" class="active">Manage Employers</a></li>
+            <a href="manage jobseekers.html">
+                👤 Job Seekers
+            </a>
 
-                <li><a href="manage jobseekers.html">Manage Job Seekers</a></li>
+            <a href="reports.html">
+                📊 Reports
+            </a>
 
-                <li><a href="reports.html">Reports</a></li>
+            <a href="verify vacancies.html">
+                🚪 Verify Vacancies
+            </a>
 
-                <li><a href="activity.html">System Activity</a></li>
+            <a href="activity.html">
+                📈 System Activity
+            </a>
 
-                <li><a href="../../IS Project.html">Logout</a></li>
+            <a href="../../../IS Project.html">
+                🚪 Logout
+            </a>
 
-            </ul>
+        </aside>
 
-        </div>
 
-        <!-- Main Content -->
+        <main class="content">
 
-        <div class="main-content">
-
-            <div class="header">
+            <div class="welcome-box">
 
                 <h1>Manage Employers</h1>
 
-            </div>
-
-            <div class="search-box">
-
-                <input type="text" placeholder="Search employers">
-
-                <button>Search</button>
+                <p>
+                    View, edit and remove employer accounts.
+                </p>
 
             </div>
+
 
             <div class="table-container">
 
-                <table>
+                <h2>Registered Employers</h2>
 
-                    <thead>
+                <p id="loading">
+                    Loading employers...
+                </p>
 
-                        <tr>
+                <div class="table-wrapper">
 
-                            <th>ID</th>
-                            <th>Company Name</th>
-                            <th>Email</th>
-                            <th>Phone Number</th>
-                            <th>Actions</th>
+                    <table>
 
-                        </tr>
+                        <thead>
 
-                    </thead>
+                            <tr>
 
-                    <tbody>
+                                <th>Employer ID</th>
 
-                        <tr>
+                                <th>User ID</th>
 
-                            <td>1</td>
-                            <td>ABC Company</td>
-                            <td>abc@gmail.com</td>
-                            <td>+254 712 345 678</td>
+                                <th>Company Name</th>
 
-                            <td>
+                                <th>Industry</th>
 
-                                <button class="edit-btn">
-                                    Edit
-                                </button>
+                                <th>Website</th>
 
-                                <button class="delete-btn">
-                                    Delete
-                                </button>
+                                <th>Description</th>
 
-                            </td>
+                                <th>Actions</th>
 
-                        </tr>
+                            </tr>
 
-                        <tr>
+                        </thead>
 
-                            <td>2</td>
-                            <td>XYZ Limited</td>
-                            <td>xyz@gmail.com</td>
-                            <td>+254 723 456 789</td>
+                        <tbody id="employers-table">
 
-                            <td>
+                        </tbody>
 
-                                <button class="edit-btn">
-                                    Edit
-                                </button>
+                    </table>
 
-                                <button class="delete-btn">
-                                    Delete
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
+                </div>
 
             </div>
 
-        </div>
+        </main>
 
     </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="manage employers.js"></script>
 
 </body>
 

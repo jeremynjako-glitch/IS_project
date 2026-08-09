@@ -9,7 +9,11 @@
 
     <title>Manage Users</title>
 
-    <link rel="stylesheet" href="manage users.css">
+    <link rel="stylesheet" href="../../admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="manage users.js" defer></script>
 
 </head>
 
@@ -17,51 +21,40 @@
 
     <div class="container">
 
-        <!-- Sidebar -->
+        <aside class="sidebar">
 
-        <div class="sidebar">
+            <img src="d3.jpg" alt="Logo" class="logo">
 
-            <img src="d3.jpg" alt="PataKazi Logo" class="logo">
+            <h2>PataKazi Admin</h2>
+            <a href="../../admin.html">🏠 Dashboard</a>
 
-            <h2>Admin Dashboard</h2>
+            <a href="manage users.html">👥 Manage Users</a>
 
-            <ul>
+            <a href="manage vacancies.html">💼 Manage Vacancies</a>
 
-                  <li></li><a href="../../admin.html">🏠 Dashboard</a>
+            <a href="view applications.html">📋 View Applications</a>
 
-                <li><a href="manage users.html">Manage Users</a></li>
+            <a href="manage job seekers.html">👤 Job Seekers</a>
 
-                <li><a href="verify vacancies.html">Verify Vacancies</a></li>
+            <a href="manage employers.html">🏢 Employers</a>
 
-                <li><a href="manage employers.html" class="active">Manage Employers</a></li>
+            <a href="reports.html">📊 Reports</a>
 
-                <li><a href="manage jobseekers.html">Manage Job Seekers</a></li>
+            <a href="activity.html">System Activity</a>
 
-                <li><a href="reports.html">Reports</a></li>
+            <a href="IS Project.html">🚪 Logout</a>
 
-                <li><a href="activity.html">System Activity</a></li>
+        
 
-                <li><a href="../../IS Project.html">Logout</a></li>
+        </aside>
 
-            </ul>
+        <main class="content">
 
-        </div>
-
-        <!-- Main Content -->
-
-        <div class="main-content">
-
-            <div class="header">
+            <div class="welcome-box">
 
                 <h1>Manage Users</h1>
 
-            </div>
-
-            <div class="search-box">
-
-                <input type="text" placeholder="Search by name or email">
-
-                <button>Search</button>
+                <p>View, edit, and delete users.</p>
 
             </div>
 
@@ -74,50 +67,18 @@
                         <tr>
 
                             <th>ID</th>
-                            <th>Name</th>
+
                             <th>Email</th>
+
                             <th>Role</th>
+
                             <th>Actions</th>
 
                         </tr>
 
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-
-                            <td>1</td>
-                            <td>Martin</td>
-                            <td>martin@gmail.com</td>
-                            <td>Job Seeker</td>
-
-                            <td>
-
-                                <button class="edit-btn">Edit</button>
-
-                                <button class="delete-btn">Delete</button>
-
-                            </td>
-
-                        </tr>
-
-                        <tr>
-
-                            <td>2</td>
-                            <td>ABC Company</td>
-                            <td>company@gmail.com</td>
-                            <td>Employer</td>
-
-                            <td>
-
-                                <button class="edit-btn">Edit</button>
-
-                                <button class="delete-btn">Delete</button>
-
-                            </td>
-
-                        </tr>
+                    <tbody id="users-table">
 
                     </tbody>
 
@@ -125,10 +86,12 @@
 
             </div>
 
-        </div>
+        </main>
 
     </div>
 
 </body>
 
 </html>
+
+  

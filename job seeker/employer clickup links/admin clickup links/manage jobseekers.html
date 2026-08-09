@@ -7,9 +7,13 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Manage Job Seekers</title>
+    <title>Job Seekers</title>
 
-    <link rel="stylesheet" href="manage jobseekers.css">
+    <link rel="stylesheet" href="../../admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="manage jobseekers.js" defer></script>
 
 </head>
 
@@ -17,51 +21,41 @@
 
     <div class="container">
 
-        <!-- Sidebar -->
+        <aside class="sidebar">
 
-        <div class="sidebar">
+            <img src="d3.jpg" alt="Logo" class="logo">
 
-            <img src="d3.jpg" alt="PataKazi Logo" class="logo">
+            <h2>PataKazi Admin</h2>
 
-            <h2>Admin Dashboard</h2>
+            
+            <a href="../../admin.html">🏠 Dashboard</a>
 
-            <ul>
+            <a href="manage users.html">👥 Manage Users</a>
 
-                   <a href="../../admin.html">Back to Admin</a>
+            <a href="manage vacancies.html">💼 Manage Vacancies</a>
 
-                <li><a href="manage users.html">Manage Users</a></li>
+            <a href="view applications.html">📋 View Applications</a>
 
-                <li><a href="verify vacancies.html">Verify Vacancies</a></li>
+            <a href="manage employers.html">🏢 Employers</a>
 
-                <li><a href="manage employers.html" class="active">Manage Employers</a></li>
+            <a href="manage jobseekers.html">👤 Job Seekers</a>
 
-                <li><a href="manage jobseekers.html">Manage Job Seekers</a></li>
+            <a href="reports.html">📊 Reports</a>
 
-                <li><a href="reports.html">Reports</a></li>
+            <a href="../../IS Project.html">🚪 Logout</a>
+            
+            <a href="activity.html">System Activity</a>
 
-                <li><a href="activity.html">System Activity</a></li>
 
-                <li><a href="../../IS Project.html">Logout</a></li>
+        </aside>
 
-            </ul>
+        <main class="content">
 
-        </div>
+            <div class="welcome-box">
 
-        <!-- Main Content -->
+                <h1>Job Seekers</h1>
 
-        <div class="main-content">
-
-            <div class="header">
-
-                <h1>Manage Job Seekers</h1>
-
-            </div>
-
-            <div class="search-box">
-
-                <input type="text" placeholder="Search by name or email">
-
-                <button>Search</button>
+                <p>View and manage all job seekers.</p>
 
             </div>
 
@@ -73,10 +67,11 @@
 
                         <tr>
 
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Skills</th>
+                            <th>Seeker ID</th>
+                            <th>User ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Phone Number</th>
                             <th>Education</th>
                             <th>Actions</th>
 
@@ -84,51 +79,13 @@
 
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-
-                            <td>1</td>
-                            <td>Martin</td>
-                            <td>martin@gmail.com</td>
-                            <td>HTML, CSS, JavaScript</td>
-                            <td>DBIT</td>
-
-                            <td>
-
-                                <button class="edit-btn">Edit</button>
-
-                                <button class="delete-btn">Delete</button>
-
-                            </td>
-
-                        </tr>
-
-                        <tr>
-
-                            <td>2</td>
-                            <td>John Doe</td>
-                            <td>john@gmail.com</td>
-                            <td>Python, Java</td>
-                            <td>Computer Science</td>
-
-                            <td>
-
-                                <button class="edit-btn">Edit</button>
-
-                                <button class="delete-btn">Delete</button>
-
-                            </td>
-
-                        </tr>
-
-                    </tbody>
+                    <tbody id="seekers-table"></tbody>
 
                 </table>
 
             </div>
 
-        </div>
+        </main>
 
     </div>
 

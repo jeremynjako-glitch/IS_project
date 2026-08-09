@@ -15,6 +15,26 @@
 
 <body>
 
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <h2 class="nav-logo">PataKazi</h2>
+
+        <ul class="nav-links">
+
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="signup.html">Sign Up</a></li>
+
+            <li><a href="#">About</a></li>
+
+            <li><a href="#">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
     <div class="container">
 
         <!-- LEFT SIDE -->
@@ -42,7 +62,7 @@
                     <input
                         type="email"
                         id="email"
-                        placeholder="Username or Email"
+                        placeholder="Email"
                         required
                     >
 
@@ -67,184 +87,517 @@
 
                     Don't have an account?
 
-                    <a href="signup.html">
-                        Sign up
-                    </a>
+                    <a href="signup.html">Sign up</a>
 
                 </p>
-
-                <button class="google-btn">
-                    Log in with Google
-                </button>
 
             </div>
 
         </div>
 
     </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 
-    <script>
+const supabaseUrl =
+    "https://fcylzerkxyaiafcosgow.supabase.co";
 
-        const supabaseUrl = "https://fcylzerkxyaiafcosgow.supabase.co";
+const supabaseKey =
+    "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
 
-        const supabaseKey = "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
+const client = supabase.createClient(
+    supabaseUrl,
+    supabaseKey
+);
 
-        const client = window.supabase.createClient(
-            supabaseUrl,
-            supabaseKey
-        );
 
-        document.getElementById("loginForm").addEventListener(
+// LOGIN FORM
 
-            "submit",
+document
+    .getElementById("loginForm")
+    .addEventListener("submit", async function (event) {
 
-            async function (event) {
+        event.preventDefault();
 
-                event.preventDefault();
 
-                const email = document
-                    .getElementById("email")
-                    .value
-                    .trim();
+        // GET INPUT VALUES
 
-                const password = document
-                    .getElementById("password")
-                    .value
-                    .trim();
+        const email = document
+            .getElementById("email")
+            .value
+            .trim();
 
-                const { data: user, error: userError } = await client
+        const password = document
+            .getElementById("password")
+            .value
+            .trim();
 
-                    .from("Users")
 
-                    .select("*")
+        // CHECK EMPTY FIELDS
 
-                    .eq("email", email)
+        if (!email || !password) {
 
-                    .eq("password", password)
+            alert("Please enter your email and password.");
 
-                    .single();
+            return;
 
-                if (userError || !user) {
+        }
 
-                    alert("Invalid username or password");
 
-                    console.log(userError);
+        // SHOW LOGIN LOADING
 
-                    return;
+        const loginButton =
+            document.querySelector(
+                "#loginForm button[type='submit']"
+            );
 
-                }
+        if (loginButton) {
 
-                console.log("User found:", user);
+            loginButton.disabled = true;
 
-                console.log("Role:", user.role);
+            loginButton.textContent = "Logging in...";
 
-                localStorage.setItem(
+        }
 
-                    "userId",
 
-                    user.userId
+        // FIND USER
 
-                );
+        const { data, error } = await client
 
-                localStorage.setItem(
+            .from("Users")
 
-                    "role",
+            .select("*")
 
-                    user.role.trim()
+            .eq("email", email);
 
-                );
 
-                console.log("Logged-in user:", user);
+        console.log("Login data:", data);
 
-                if (user.role.trim() === "job seeker") {
+        console.log("Login error:", error);
 
-                    const { data: seekers, error } = await client
 
-                        .from("Job Seekers")
+        // DATABASE ERROR
 
-                        .select("*");
+        if (error) {
 
-                    if (error) {
+            console.log(error);
 
-                        console.log(error);
+            alert(
+                "Unable to connect to the database: "
+                + error.message
+            );
 
-                        return;
+            if (loginButton) {
 
-                    }
+                loginButton.disabled = false;
 
-                    const seeker = seekers.find(
-
-                        s => Number(s.userId) === Number(user.userId)
-
-                    );
-
-                    if (!seeker) {
-
-                        console.log(
-
-                            "Could not find userId " +
-
-                            user.userId
-
-                        );
-
-                        return;
-
-                    }
-
-                    localStorage.setItem(
-
-                        "seekerId",
-
-                        seeker.seekerId
-
-                    );
-
-                    window.location.href =
-
-                        "jobseeker dashboard.html";
-
-                }
-
-                else if (user.role.trim() === "employer") {
-
-                    console.log(
-
-                        "Employer login successful"
-
-                    );
-
-                    window.location.href =
-
-                        "employer dashboard.html";
-
-                }
-
-                else if (user.role.trim() === "admin") {
-
-                    window.location.href =
-
-                        "admin.html";
-
-                }
-
-                else {
-
-                    alert(
-
-                        "Unknown role: " + user.role
-
-                    );
-
-                }
+                loginButton.textContent = "Login";
 
             }
 
+            return;
+
+        }
+
+
+        // USER NOT FOUND
+
+        if (!data || data.length === 0) {
+
+            alert("Invalid Username or Password.");
+
+            if (loginButton) {
+
+                loginButton.disabled = false;
+
+                loginButton.textContent = "Login";
+
+            }
+
+            return;
+
+        }
+
+
+        // GET USER
+
+        const user = data[0];
+
+
+        // CHECK PASSWORD
+
+        if (user.password !== password) {
+
+            alert("Invalid Username or Password.");
+
+            if (loginButton) {
+
+                loginButton.disabled = false;
+
+                loginButton.textContent = "Login";
+
+            }
+
+            return;
+
+        }
+
+
+        // SAVE USER INFORMATION
+
+        localStorage.setItem(
+            "userId",
+            user.userId
         );
 
-    </script>
+        localStorage.setItem(
+            "role",
+            user.role
+        );
+
+        localStorage.setItem(
+            "email",
+            user.email
+        );
+
+
+        // SAVE FIRST NAME IF AVAILABLE
+
+        if (user.firstName) {
+
+            localStorage.setItem(
+                "firstName",
+                user.firstName
+            );
+
+        }
+
+
+        // JOB SEEKER
+
+        if (user.role === "job seeker") {
+
+
+            // FIND JOB SEEKER PROFILE
+
+            const {
+                data: seekerData,
+                error: seekerError
+            } = await client
+
+                .from("Job Seekers")
+
+                .select("*")
+
+                .eq("userId", user.userId);
+
+
+            console.log(
+                "Job seeker profile:",
+                seekerData
+            );
+
+
+            // PROFILE DATABASE ERROR
+
+            if (seekerError) {
+
+                console.log(seekerError);
+
+                alert(
+                    "Unable to load your job seeker profile: "
+                    + seekerError.message
+                );
+
+                if (loginButton) {
+
+                    loginButton.disabled = false;
+
+                    loginButton.textContent = "Login";
+
+                }
+
+                return;
+
+            }
+
+
+            // PROFILE NOT FOUND
+
+            if (
+                !seekerData ||
+                seekerData.length === 0
+            ) {
+
+                alert(
+                    "Job seeker profile not found."
+                );
+
+                if (loginButton) {
+
+                    loginButton.disabled = false;
+
+                    loginButton.textContent = "Login";
+
+                }
+
+                return;
+
+            }
+
+
+            // GET PROFILE
+
+            const seeker = seekerData[0];
+
+
+            // SAVE SEEKER ID
+
+            localStorage.setItem(
+                "seekerId",
+                seeker.seekerId
+            );
+
+
+            // SHOW REDIRECTING MESSAGE
+
+            showRedirectMessage(
+                "Login successful!",
+                "Redirecting to your Job Seeker Dashboard..."
+            );
+
+
+            // REDIRECT
+
+            setTimeout(function () {
+
+                window.location.href =
+                    "jobseeker dashboard.html";
+
+            }, 1500);
+
+            return;
+
+        }
+
+
+        // EMPLOYER
+
+        if (user.role === "employer") {
+
+
+            showRedirectMessage(
+                "Login successful!",
+                "Redirecting to your Employer Dashboard..."
+            );
+
+
+            setTimeout(function () {
+
+                window.location.href =
+                    "employer dashboard.html";
+
+            }, 1500);
+
+            return;
+
+        }
+
+
+        // ADMIN
+
+        if (user.role === "admin") {
+
+
+            showRedirectMessage(
+                "Login successful!",
+                "Redirecting to your Admin Dashboard..."
+            );
+
+
+            setTimeout(function () {
+
+                window.location.href =
+                    "admin.html";
+
+            }, 1500);
+
+            return;
+
+        }
+
+
+       
+
+        alert(
+            "Unknown role: " + user.role
+        );
+
+
+        if (loginButton) {
+
+            loginButton.disabled = false;
+
+            loginButton.textContent = "Login";
+
+        }
+
+    });
+
+
+
+
+function showRedirectMessage(
+    title,
+    message
+) {
+
+
+    
+
+    const overlay =
+        document.createElement("div");
+
+
+    overlay.id =
+        "redirect-overlay";
+
+
+    overlay.innerHTML = `
+
+        <div class="redirect-box">
+
+            <div class="spinner"></div>
+
+            <h2>${title}</h2>
+
+            <p>${message}</p>
+
+        </div>
+
+    `;
+
+
+    document.body.appendChild(
+        overlay
+    );
+
+
+  
+
+    const style =
+        document.createElement("style");
+
+
+    style.textContent = `
+
+        #redirect-overlay {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.75);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 9999;
+
+        }
+
+
+        .redirect-box {
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            width: 350px;
+
+            box-shadow:
+                0 5px 25px
+                rgba(0, 0, 0, 0.3);
+
+        }
+
+
+        .redirect-box h2 {
+
+            margin-top: 20px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .redirect-box p {
+
+            color: #555;
+
+        }
+
+
+        .spinner {
+
+            width: 45px;
+
+            height: 45px;
+
+            margin: auto;
+
+            border: 5px solid #ddd;
+
+            border-top: 5px solid #1b8f3f;
+
+            border-radius: 50%;
+
+            animation:
+                spin 1s linear infinite;
+
+        }
+
+
+        @keyframes spin {
+
+            0% {
+
+                transform: rotate(0deg);
+
+            }
+
+            100% {
+
+                transform: rotate(360deg);
+
+            }
+
+        }
+
+    `;
+
+
+    document.head.appendChild(
+        style
+    );
+
+}
+
+</script>
 
 </body>
 

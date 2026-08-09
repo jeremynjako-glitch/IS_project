@@ -16,76 +16,108 @@
 <body>
 
     <div class="container">
+
         <aside class="sidebar">
 
-            <h2>Admin Dashboard</h2>
+            <img src="d3.jpg" alt="Logo" class="logo">
 
-            <a href="employer clickup links/admin clickup links/post vacancy.html">
-                ➕ Create Vacancy
-            </a>
+            <h2>PataKazi Admin</h2>
 
-            <a href="employer clickup links/admin clickup links/view candidate.html">
-                👨‍💼 View Candidates
-            </a>
+            <a href="admin.html">🏠 Dashboard</a>
 
-            <a href="#" onclick="loadUsers()">
-                👥 Users
-            </a>
+            <a href="employer clickup links/admin clickup links/manage users.html">👥 Manage Users</a>
 
-            <a href="#" onclick="loadVacancies()">
-                💼 Vacancies
-            </a>
+            <a href="employer clickup links/admin clickup links/manage vacancies.html">💼 Manage Vacancies</a>
 
-            <a href="IS Project.html">
-                🚪 Logout
-            </a>
+            <a href="employer clickup links/admin clickup links/view applications.html">📋 View Applications</a>
+
+            <a href="employer clickup links/admin clickup links/manage employers.html">🏢 Employers</a>
+
+            <a href="employer clickup links/admin clickup links/manage jobseekers.html">👤 Job Seekers</a>
+
+            <a href="employer clickup links/admin clickup links/reports.html">📊 Reports</a>
+
+            <a href="employer clickup links/admin clickup links/verify vacancies.html">🚪 Verify Vacancies</a>
+
+            <a href="employer clickup links/admin clickup links/activity.html">📈 System Activity</a>
+
+            <a href="IS Project.html">🚪 Logout</a>
 
         </aside>
 
-  
-
-
         <main class="content">
 
-            <h1>Administrator Panel</h1>
+            <div class="welcome-box">
 
-            <div class="stats">
+                <h1>Welcome, Admin</h1>
 
-                <div class="stat-card">
+                <p>Monitor users, vacancies, and applications.</p>
 
-                    <h2 id="total-users">0</h2>
+            </div>
 
-                    <p>Total Users</p>
+            <div class="cards">
 
-                </div>
+                <div class="card">
 
-                <div class="stat-card">
+                    <h3>Total Users</h3>
 
-                    <h2 id="total-vacancies">0</h2>
-
-                    <p>Total Vacancies</p>
+                    <p id="total-users">0</p>
 
                 </div>
 
-                <div class="stat-card">
+                <div class="card">
 
-                    <h2 id="total-applications">0</h2>
+                    <h3>Job Seekers</h3>
 
-                    <p>Total Applications</p>
+                    <p id="job-seekers">0</p>
 
                 </div>
 
-                <div class="stat-card">
+                <div class="card">
 
-                    <h2 id="accepted-applications">0</h2>
+                    <h3>Employers</h3>
 
-                    <p>Accepted Applications</p>
+                    <p id="employers">0</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Applications</h3>
+
+                    <p id="applications">0</p>
 
                 </div>
 
             </div>
 
-            <div id="content-box"></div>
+            <div class="table-container">
+
+                <h2>Registered Users</h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Name</th>
+
+                            <th>Email</th>
+
+                            <th>Role</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="users-table"></tbody>
+
+                </table>
+
+            </div>
 
         </main>
 

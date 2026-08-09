@@ -9,7 +9,11 @@
 
     <title>Reports</title>
 
-    <link rel="stylesheet" href="reports.css">
+    <link rel="stylesheet" href="../../admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="reports.js" defer></script>
 
 </head>
 
@@ -17,107 +21,70 @@
 
     <div class="container">
 
-        <!-- Sidebar -->
+        <aside class="sidebar">
 
-        <div class="sidebar">
+            <img src="d3.jpg" alt="Logo" class="logo">
 
-            <img src="d3.jpg" alt="PataKazi Logo" class="logo">
+            <h2>PataKazi Admin</h2>
 
-            <h2>Admin Dashboard</h2>
+               <a href="../../admin.html">🏠 Dashboard</a>
 
-            <ul>
+            <a href="manage users.html">👥 Manage Users</a>
 
-                  <li><a href="../../admin.html">🏠 Dashboard</a></li>
+            <a href="manage vacancies.html">💼 Manage Vacancies</a>
 
-                <li><a href="manage users.html">Manage Users</a></li>
+            <a href="view applications.html">📋 View Applications</a>
 
-                <li><a href="verify vacancies.html">Verify Vacancies</a></li>
+            <a href="employers.html">🏢 Employers</a>
 
-                <li><a href="manage employers.html" class="active">Manage Employers</a></li>
+            <a href="job seekers.html">👤 Job Seekers</a>
 
-                <li><a href="manage jobseekers.html">Manage Job Seekers</a></li>
+            <a href="reports.html">📊 Reports</a>
 
-                <li><a href="reports.html">Reports</a></li>
+            <a href="../../IS Project.html">🚪 Logout</a>
 
-                <li><a href="activity.html">System Activity</a></li>
+        </aside>
 
-                <li><a href="../../IS Project.html">Logout</a></li>
+        <main class="content">
 
-            </ul>
+            <div class="welcome-box">
 
-        </div>
+                <h1>Reports</h1>
 
-        <!-- Main Content -->
-
-        <div class="main-content">
-
-            <div class="header">
-
-                <h1>Reports and Statistics</h1>
+                <p>System statistics and reports.</p>
 
             </div>
 
             <div class="cards">
 
                 <div class="card">
-
-                    <h2>Total Users</h2>
-
-                    <p>250</p>
-
+                    <h3>Total Users</h3>
+                    <p id="total-users">0</p>
                 </div>
 
                 <div class="card">
-
-                    <h2>Total Employers</h2>
-
-                    <p>50</p>
-
+                    <h3>Job Seekers</h3>
+                    <p id="job-seekers">0</p>
                 </div>
 
                 <div class="card">
-
-                    <h2>Total Job Seekers</h2>
-
-                    <p>180</p>
-
+                    <h3>Employers</h3>
+                    <p id="employers">0</p>
                 </div>
 
                 <div class="card">
-
-                    <h2>Total Vacancies</h2>
-
-                    <p>75</p>
-
+                    <h3>Vacancies</h3>
+                    <p id="vacancies">0</p>
                 </div>
 
                 <div class="card">
-
-                    <h2>Total Applications</h2>
-
-                    <p>420</p>
-
-                </div>
-
-                <div class="card">
-
-                    <h2>Approved Jobs</h2>
-
-                    <p>60</p>
-
+                    <h3>Applications</h3>
+                    <p id="applications">0</p>
                 </div>
 
             </div>
 
-            <div class="download-section">
-
-                <button>Download PDF Report</button>
-
-                <button>Download Excel Report</button>
-
-            </div>
-
-        </div>
+        </main>
 
     </div>
 

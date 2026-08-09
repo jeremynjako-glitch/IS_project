@@ -1,9 +1,8 @@
 const supabaseUrl = "https://fcylzerkxyaiafcosgow.supabase.co";
 
-const supabaseKey =
-    "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
+const supabaseKey = "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
 
-const client = supabase.createClient(
+const client = window.supabase.createClient(
     supabaseUrl,
     supabaseKey
 );
@@ -14,7 +13,11 @@ async function loadVacancies() {
         "vacancies-container"
     );
 
-    container.innerHTML = "<h2>Loading vacancies...</h2>";
+    const loader = document.getElementById(
+        "loader"
+    );
+
+    container.innerHTML = "";
 
     const { data, error } = await client
 
@@ -22,43 +25,41 @@ async function loadVacancies() {
 
         .select("*");
 
+    loader.style.display = "none";
+
     if (error) {
 
-        console.log(error);
+        console.log("Vacancy Error:", error);
 
         container.innerHTML =
-            "<h2>Error loading vacancies.</h2>";
+            "<p>Failed to load vacancies.</p>";
 
         return;
-
     }
 
     if (data.length === 0) {
 
         container.innerHTML =
-            "<h2>No vacancies available.</h2>";
+            "<p>No vacancies available.</p>";
 
         return;
-
     }
 
-    container.innerHTML = "";
-
-    data.forEach(job => {
+    data.forEach(vacancy => {
 
         container.innerHTML += `
 
             <div class="vacancy-card">
 
-                <h2>${job.title}</h2>
+                <h2>${vacancy.title}</h2>
 
-                <p><strong>Company:</strong> ${job.company}</p>
+                <p><strong>Company:</strong> ${vacancy.company}</p>
 
-                <p><strong>Location:</strong> ${job.location}</p>
+                <p><strong>Location:</strong> ${vacancy.location}</p>
 
-                <p><strong>Status:</strong> ${job.status}</p>
+                <p><strong>Status:</strong> ${vacancy.status}</p>
 
-                <button onclick="applyJob(${job.id})">
+                <button onclick="applyForJob(${vacancy.id})">
 
                     Apply
 
@@ -72,7 +73,7 @@ async function loadVacancies() {
 
 }
 
-async function applyJob(jobId) {
+async function applyForJob(jobId) {
 
     const seekerId = localStorage.getItem(
         "seekerId"
@@ -81,6 +82,34 @@ async function applyJob(jobId) {
     if (!seekerId) {
 
         alert("Please log in again.");
+
+        return;
+
+    }
+
+    const { data: existingApplication } = await client
+
+        .from("Job Applications")
+
+        .select("*")
+
+        .eq("jobId", jobId)
+
+        .eq("seekerId", seekerId);
+
+    if (
+
+        existingApplication &&
+
+        existingApplication.length > 0
+
+    ) {
+
+        alert(
+
+            "You have already applied for this job."
+
+        );
 
         return;
 
@@ -96,10 +125,12 @@ async function applyJob(jobId) {
 
                 jobId: jobId,
 
-                seekerId: Number(seekerId),
+                seekerId: seekerId,
 
                 applicationDate: new Date()
+
                     .toISOString()
+
                     .split("T")[0],
 
                 applicationStatus: "Pending"
@@ -110,22 +141,30 @@ async function applyJob(jobId) {
 
     if (error) {
 
-        console.log(error);
+        console.log(
 
-        alert("❌ " + error.message);
+            "Application Error:",
+
+            error
+
+        );
+
+        alert(
+
+            "Failed to submit application."
+
+        );
 
         return;
 
     }
 
-    alert("✅ Application submitted successfully!");
+    alert(
+
+        "Application submitted successfully!"
+
+    );
 
 }
 
-window.onload = function () {
-
-    loadVacancies();
-
-    setInterval(loadVacancies, 30000);
-
-};
+loadVacancies();

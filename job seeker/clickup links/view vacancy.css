@@ -216,4 +216,41 @@ body {
 
     }
 
+     .vacancy-card {
+
+    background: white;
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+}
+
+.vacancy-card button {
+
+    margin-top: 15px;
+
+    padding: 10px 20px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background-color: #0a8f35;
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+.vacancy-card button:hover {
+
+    background-color: #066326;
+
+}
 }

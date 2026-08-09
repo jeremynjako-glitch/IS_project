@@ -1,132 +1,304 @@
 * {
+
     margin: 0;
+
     padding: 0;
+
     box-sizing: border-box;
+
+    font-family: Arial, sans-serif;
+
 }
+
 
 body {
-    font-family: Arial, sans-serif;
+
+    background: #f2f2f2;
+
 }
+
 
 .container {
+
     display: flex;
+
     min-height: 100vh;
+
 }
 
-/* Sidebar */
+
+/* SIDEBAR */
 
 .sidebar {
-    width: 280px;
-    background-color: #111;
+
+    width: 260px;
+
+    min-height: 100vh;
+
+    background: #111;
+
     color: white;
+
     padding: 20px;
+
 }
+
 
 .logo {
-    width: 100%;
-    border-radius: 10px;
-    margin-bottom: 20px;
+
+    width: 100px;
+
+    display: block;
+
+    margin: 0 auto 20px;
+
 }
+
 
 .sidebar h2 {
+
     text-align: center;
+
     margin-bottom: 30px;
+
 }
 
-.sidebar ul {
-    list-style: none;
-}
-
-.sidebar li {
-    margin-bottom: 15px;
-}
 
 .sidebar a {
+
     display: block;
+
     color: white;
+
     text-decoration: none;
-    background-color: #222;
+
     padding: 12px;
-    border-radius: 8px;
+
+    margin-bottom: 10px;
+
+    border-radius: 5px;
+
 }
 
-.sidebar a:hover,
+
+.sidebar a:hover {
+
+    background: #1b8f3a;
+
+}
+
+
 .sidebar a.active {
-    background-color: #0a8f35;
+
+    background: #1b8f3a;
+
 }
 
-/* Main content */
 
-.main-content {
+/* CONTENT */
+
+.content {
+
     flex: 1;
-    background-color: #f4f4f4;
+
+    padding: 30px;
+
 }
 
-.header {
-    background-color: #0a8f35;
+
+/* WELCOME BOX */
+
+.welcome-box {
+
+    background: #1b8f3a;
+
     color: white;
+
     padding: 25px;
+
+    border-radius: 10px;
+
+    margin-bottom: 30px;
+
 }
 
-.search-box {
-    display: flex;
-    gap: 10px;
-    padding: 20px;
+
+.welcome-box h1 {
+
+    margin-bottom: 10px;
+
 }
 
-.search-box input {
-    flex: 1;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-}
 
-.search-box button {
-    padding: 12px 20px;
-    border: none;
-    background-color: #0a8f35;
-    color: white;
-    border-radius: 8px;
-    cursor: pointer;
-}
+/* TABLE CONTAINER */
 
 .table-container {
+
+    background: white;
+
     padding: 20px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
 }
+
+
+.table-container h2 {
+
+    margin-bottom: 10px;
+
+}
+
+
+/* LOADING */
+
+#loading {
+
+    margin: 15px 0;
+
+    color: #555;
+
+}
+
+
+/* TABLE */
+
+.table-wrapper {
+
+    overflow-x: auto;
+
+}
+
 
 table {
+
     width: 100%;
-    background-color: white;
+
     border-collapse: collapse;
+
+    margin-top: 20px;
+
 }
+
 
 th {
-    background-color: #0a8f35;
+
+    background: #1b8f3a;
+
     color: white;
-    padding: 15px;
+
+    padding: 12px;
+
+    text-align: left;
+
 }
+
 
 td {
-    padding: 15px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
+
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    text-align: left;
+
 }
+
+
+tr:nth-child(even) {
+
+    background: #f9f9f9;
+
+}
+
+
+tr:hover {
+
+    background: #eeeeee;
+
+}
+
+
+/* EDIT BUTTON */
 
 .edit-btn {
-    background-color: #0a8f35;
+
+    background: #1b8f3a;
+
     color: white;
+
     border: none;
-    padding: 10px 15px;
+
+    padding: 8px 12px;
+
     border-radius: 5px;
+
     cursor: pointer;
+
+    margin-right: 5px;
+
 }
 
-.delete-btn {
-    background-color: red;
+
+.edit-btn:hover {
+
+    background: #146c2f;
+
+}
+
+
+/* REMOVE BUTTON */
+
+.remove-btn {
+
+    background: #dc3545;
+
     color: white;
+
     border: none;
-    padding: 10px 15px;
+
+    padding: 8px 12px;
+
     border-radius: 5px;
-    margin-left: 5px;
+
     cursor: pointer;
+
+}
+
+
+.remove-btn:hover {
+
+    background: #b02a37;
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+    .container {
+
+        flex-direction: column;
+
+    }
+
+
+    .sidebar {
+
+        width: 100%;
+
+        min-height: auto;
+
+    }
+
+
+    .content {
+
+        padding: 20px;
+
+    }
+
 }

@@ -2,30 +2,45 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-body {
     font-family: Arial, sans-serif;
 }
+
+/* ===============================
+   BODY
+================================ */
+
+body {
+    background: #f2f2f2;
+    color: #222;
+}
+
+
+/* ===============================
+   MAIN CONTAINER
+================================ */
 
 .container {
     display: flex;
     min-height: 100vh;
 }
 
-/* Sidebar */
+
+/* ===============================
+   SIDEBAR
+================================ */
 
 .sidebar {
-    width: 280px;
-    background-color: #111;
+    width: 260px;
+    min-height: 100vh;
+    background: #111;
     color: white;
     padding: 20px;
 }
 
 .logo {
-    width: 100%;
-    border-radius: 10px;
-    margin-bottom: 20px;
+    width: 100px;
+    display: block;
+    margin: 0 auto 20px;
 }
 
 .sidebar h2 {
@@ -33,100 +48,239 @@ body {
     margin-bottom: 30px;
 }
 
-.sidebar ul {
-    list-style: none;
-}
-
-.sidebar li {
-    margin-bottom: 15px;
-}
-
 .sidebar a {
     display: block;
-    text-decoration: none;
     color: white;
-    background-color: #222;
+    text-decoration: none;
     padding: 12px;
-    border-radius: 8px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    transition: 0.3s;
 }
 
-.sidebar a:hover,
-.sidebar a.active {
-    background-color: #0a8f35;
+.sidebar a:hover {
+    background: #1b8f3a;
 }
 
-/* Main content */
 
-.main-content {
+/* ===============================
+   CONTENT
+================================ */
+
+.content {
     flex: 1;
-    background-color: #f4f4f4;
+    padding: 30px;
 }
 
-.header {
-    background-color: #0a8f35;
+.content h1 {
+    margin-bottom: 20px;
+}
+
+
+/* ===============================
+   WELCOME BOX
+================================ */
+
+.welcome-box {
+    background: #1b8f3a;
     color: white;
     padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
 }
 
-.search-box {
-    display: flex;
-    gap: 10px;
+.welcome-box h1,
+.welcome-box h2,
+.welcome-box p {
+    margin-bottom: 8px;
+}
+
+
+/* ===============================
+   DASHBOARD CARDS
+================================ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
     padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-.search-box input {
-    flex: 1;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+.card h2 {
+    color: #1b8f3a;
+    margin-bottom: 10px;
 }
 
-.search-box button {
-    padding: 12px 20px;
-    border: none;
-    background-color: #0a8f35;
-    color: white;
-    border-radius: 8px;
-    cursor: pointer;
+.card p {
+    font-size: 28px;
+    margin-top: 10px;
+    font-weight: bold;
 }
+
+
+/* ===============================
+   TABLE CONTAINER
+================================ */
 
 .table-container {
+    background: white;
     padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
+
+.table-container h2 {
+    margin-bottom: 10px;
+}
+
+
+/* ===============================
+   TABLE
+================================ */
 
 table {
     width: 100%;
-    background-color: white;
     border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
 }
 
 th {
-    background-color: #0a8f35;
+    background: #1b8f3a;
     color: white;
-    padding: 15px;
 }
 
-td {
-    padding: 15px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
+tr:nth-child(even) {
+    background: #f9f9f9;
 }
+
+tr:hover {
+    background: #eeeeee;
+}
+
+
+/* ===============================
+   EDIT BUTTON
+================================ */
 
 .edit-btn {
-    background-color: #0a8f35;
+    background: #1b8f3a;
     color: white;
     border: none;
-    padding: 10px 15px;
+    padding: 8px 14px;
     border-radius: 5px;
     cursor: pointer;
+    margin-right: 8px;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
+.edit-btn:hover {
+    background: #146c2f;
+}
+
+
+/* ===============================
+   DELETE BUTTON
+================================ */
+
 .delete-btn {
-    background-color: red;
+    background: #dc3545;
     color: white;
     border: none;
-    padding: 10px 15px;
+    padding: 8px 14px;
     border-radius: 5px;
     cursor: pointer;
-    margin-left: 5px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background: #b02a37;
+}
+
+
+/* ===============================
+   GENERAL BUTTON
+================================ */
+
+button {
+    font-family: Arial, sans-serif;
+}
+
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1000px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .sidebar {
+        padding: 15px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
 }
