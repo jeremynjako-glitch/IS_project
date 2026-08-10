@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Update Profile - PataKazi</title>
+
+    <link rel="stylesheet" href="../jobseeker.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <img
+                src="../../d3.jpg"
+                alt="PataKazi Logo"
+                class="sidebar-logo"
+            >
+
+            <h2>Job Seeker</h2>
+
+            <p class="sidebar-text">
+                Manage your profile.
+            </p>
+
+
+            <a href="../jobseeker dashboard.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="create profile.html">
+                👤 Create Profile
+            </a>
+
+            <a href="update profile.html">
+                ✏️ Update Profile
+            </a>
+
+            <a href="searchjobs.html">
+                🔍 Search Jobs
+            </a>
+
+            <a href="view matches.html">
+                ⭐ View Matches
+            </a>
+
+            <a href="apply.html">
+                📝 Apply for Jobs
+            </a>
+
+            <a href="track.html">
+                📋 Track Applications
+            </a>
+
+            <a href="view vacancy.html">
+                💼 View Vacancies
+            </a>
+
+            <a href="../IS Project.html">
+                🚪 Logout
+            </a>
+
+        </aside>
+
+
+        <!-- CONTENT -->
+
+        <main class="content">
+
+            <div class="welcome-box">
+
+                <h1>
+                    Update Your Profile
+                </h1>
+
+                <p>
+                    Keep your information up to date so employers can find you.
+                </p>
+
+            </div>
+
+
+            <div class="profile-form">
+
+                <form id="updateProfileForm">
+
+
+                    <label for="firstName">
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="firstName"
+                        required
+                    >
+
+
+                    <label for="lastName">
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="lastName"
+                        required
+                    >
+
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        required
+                    >
+
+
+                    <label for="phoneNumber">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="phoneNumber"
+                    >
+
+
+                    <label for="educationLevel">
+                        Education Level
+                    </label>
+
+                    <input
+                        type="text"
+                        id="educationLevel"
+                    >
+
+
+                    <label for="location">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                    >
+
+
+                    <label for="skills">
+                        Skills
+                    </label>
+
+                    <textarea
+                        id="skills"
+                        rows="4"
+                        placeholder="e.g. HTML, Java, SQL, Communication"
+                    ></textarea>
+
+
+                    <label for="experience">
+                        Experience
+                    </label>
+
+                    <textarea
+                        id="experience"
+                        rows="5"
+                        placeholder="Describe your work experience..."
+                    ></textarea>
+
+
+                    <button
+                        type="submit"
+                        id="updateButton"
+                    >
+                        Save Changes
+                    </button>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="update profile.js"></script>
+
+</body>
+
+</html>

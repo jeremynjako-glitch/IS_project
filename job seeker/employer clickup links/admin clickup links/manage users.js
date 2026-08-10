@@ -10,13 +10,18 @@ const client = supabase.createClient(
 );
 
 
-// ===============================
+// ========================================
 // LOAD USERS
-// ===============================
+// ========================================
 
 async function loadUsers() {
 
     const table = document.getElementById("users-table");
+
+    if (!table) {
+        console.error("users-table was not found.");
+        return;
+    }
 
     table.innerHTML = `
         <tr>
@@ -28,15 +33,17 @@ async function loadUsers() {
 
 
     const { data, error } = await client
-
         .from("Users")
-
         .select("*");
+
+
+    console.log("Users:", data);
+    console.log("Users error:", error);
 
 
     if (error) {
 
-        console.error("Error loading users:", error);
+        console.error(error);
 
         table.innerHTML = `
             <tr>
@@ -46,7 +53,10 @@ async function loadUsers() {
             </tr>
         `;
 
-        alert("Failed to load users.");
+        alert(
+            "Failed to load users:\n\n" +
+            error.message
+        );
 
         return;
     }
@@ -76,15 +86,15 @@ async function loadUsers() {
             <tr>
 
                 <td>
-                    ${user.userId}
+                    ${user.userId ?? ""}
                 </td>
 
                 <td>
-                    ${user.email}
+                    ${user.email ?? ""}
                 </td>
 
                 <td>
-                    ${user.role}
+                    ${user.role ?? ""}
                 </td>
 
                 <td>
@@ -114,13 +124,19 @@ async function loadUsers() {
 }
 
 
-// ===============================
+// ========================================
 // EDIT USER
-// ===============================
+// ========================================
 
 async function editUser(id) {
 
-    const { data: user, error } = await client
+    console.log("Editing user:", id);
+
+
+    const {
+        data: user,
+        error
+    } = await client
 
         .from("Users")
 
@@ -134,77 +150,77 @@ async function editUser(id) {
     if (error) {
 
         console.error(
-            "Error finding user:",
+            "Find user error:",
             error
         );
 
         alert(
-            "Could not find the user."
+            "Could not find the user.\n\n" +
+            error.message
         );
 
         return;
     }
 
 
-    // CHANGE EMAIL
+    // EMAIL
 
     const newEmail = prompt(
-
         "Enter the new email:",
-
-        user.email
-
+        user.email || ""
     );
 
 
     if (newEmail === null) {
-
         return;
-
     }
 
 
-    if (newEmail.trim() === "") {
-
-        alert(
-            "Email cannot be empty."
-        );
-
-        return;
-
-    }
-
-
-    // CHANGE ROLE
+    // ROLE
 
     const newRole = prompt(
-
         "Enter the new role (admin, employer, job seeker):",
-
-        user.role
-
+        user.role || ""
     );
 
 
     if (newRole === null) {
-
         return;
-
     }
 
 
-    if (newRole.trim() === "") {
+    const role = newRole
+        .trim()
+        .toLowerCase();
+
+
+    const validRoles = [
+        "admin",
+        "employer",
+        "job seeker"
+    ];
+
+
+    if (!validRoles.includes(role)) {
 
         alert(
-            "Role cannot be empty."
+            "Invalid role.\n\n" +
+            "Use:\n" +
+            "admin\n" +
+            "employer\n" +
+            "job seeker"
         );
 
         return;
-
     }
 
 
-    const { error: updateError } = await client
+    // UPDATE
+
+    const {
+        data: updatedUser,
+        error: updateError
+    } = await client
 
         .from("Users")
 
@@ -212,11 +228,13 @@ async function editUser(id) {
 
             email: newEmail.trim(),
 
-            role: newRole.trim()
+            role: role
 
         })
 
-        .eq("userId", id);
+        .eq("userId", id)
+
+        .select();
 
 
     if (updateError) {
@@ -227,12 +245,25 @@ async function editUser(id) {
         );
 
         alert(
-            "Failed to update user: " +
+            "Failed to update user.\n\n" +
             updateError.message
         );
 
         return;
+    }
 
+
+    if (
+        !updatedUser ||
+        updatedUser.length === 0
+    ) {
+
+        alert(
+            "The user was not updated.\n\n" +
+            "Check the UPDATE RLS policy on the Users table."
+        );
+
+        return;
     }
 
 
@@ -246,59 +277,342 @@ async function editUser(id) {
 }
 
 
-// ===============================
+// ========================================
 // DELETE USER
-// ===============================
+// ========================================
 
 async function deleteUser(id) {
 
+    console.log(
+        "Starting deletion for user:",
+        id
+    );
+
+
     const answer = confirm(
 
-        "Are you sure you want to delete this user?"
+        "Are you sure you want to delete this user?\n\n" +
+
+        "If this user has an Employer or Job Seeker profile, " +
+
+        "the linked profile will also be deleted."
 
     );
 
 
     if (!answer) {
-
         return;
-
     }
 
 
-    const { error } = await client
+    // ========================================
+    // STEP 1: CHECK EMPLOYER
+    // ========================================
+
+    console.log(
+        "Checking Employer profile..."
+    );
+
+
+    const {
+        data: employer,
+        error: employerCheckError
+    } = await client
+
+        .from("Employers")
+
+        .select("employerId")
+
+        .eq("userId", id)
+
+        .maybeSingle();
+
+
+    if (employerCheckError) {
+
+        console.error(
+            "Employer check error:",
+            employerCheckError
+        );
+
+        alert(
+
+            "Could not check Employer profile.\n\n" +
+
+            employerCheckError.message
+
+        );
+
+        return;
+    }
+
+
+    // ========================================
+    // STEP 2: DELETE EMPLOYER
+    // ========================================
+
+    if (employer) {
+
+        console.log(
+            "Employer found:",
+            employer.employerId
+        );
+
+
+        const {
+            data: deletedEmployer,
+            error: employerDeleteError
+        } = await client
+
+            .from("Employers")
+
+            .delete()
+
+            .eq(
+                "employerId",
+                employer.employerId
+            )
+
+            .select();
+
+
+        if (employerDeleteError) {
+
+            console.error(
+                "Employer delete error:",
+                employerDeleteError
+            );
+
+            alert(
+
+                "Could not delete the Employer profile.\n\n" +
+
+                employerDeleteError.message
+
+            );
+
+            return;
+        }
+
+
+        if (
+            !deletedEmployer ||
+            deletedEmployer.length === 0
+        ) {
+
+            alert(
+
+                "The Employer profile was not deleted.\n\n" +
+
+                "Check the DELETE RLS policy on the Employers table."
+
+            );
+
+            return;
+        }
+
+
+        console.log(
+            "Employer profile deleted."
+        );
+    }
+
+
+    // ========================================
+    // STEP 3: CHECK JOB SEEKER
+    // ========================================
+
+    console.log(
+        "Checking Job Seeker profile..."
+    );
+
+
+    const {
+        data: seeker,
+        error: seekerCheckError
+    } = await client
+
+        .from("Job Seekers")
+
+        .select("seekerId")
+
+        .eq("userId", id)
+
+        .maybeSingle();
+
+
+    if (seekerCheckError) {
+
+        console.error(
+            "Job seeker check error:",
+            seekerCheckError
+        );
+
+        alert(
+
+            "Could not check Job Seeker profile.\n\n" +
+
+            seekerCheckError.message
+
+        );
+
+        return;
+    }
+
+
+    // ========================================
+    // STEP 4: DELETE JOB SEEKER
+    // ========================================
+
+    if (seeker) {
+
+        console.log(
+            "Job Seeker found:",
+            seeker.seekerId
+        );
+
+
+        const {
+            data: deletedSeeker,
+            error: seekerDeleteError
+        } = await client
+
+            .from("Job Seekers")
+
+            .delete()
+
+            .eq(
+                "seekerId",
+                seeker.seekerId
+            )
+
+            .select();
+
+
+        if (seekerDeleteError) {
+
+            console.error(
+                "Job seeker delete error:",
+                seekerDeleteError
+            );
+
+            alert(
+
+                "Could not delete the Job Seeker profile.\n\n" +
+
+                seekerDeleteError.message
+
+            );
+
+            return;
+        }
+
+
+        if (
+            !deletedSeeker ||
+            deletedSeeker.length === 0
+        ) {
+
+            alert(
+
+                "The Job Seeker profile was not deleted.\n\n" +
+
+                "Check the DELETE RLS policy on the Job Seekers table."
+
+            );
+
+            return;
+        }
+
+
+        console.log(
+            "Job Seeker profile deleted."
+        );
+    }
+
+
+    // ========================================
+    // STEP 5: DELETE USER
+    // ========================================
+
+    console.log(
+        "Deleting User:",
+        id
+    );
+
+
+    const {
+        data: deletedUser,
+        error: userDeleteError
+    } = await client
 
         .from("Users")
 
         .delete()
 
-        .eq("userId", id);
+        .eq("userId", id)
+
+        .select();
 
 
-    if (error) {
+    if (userDeleteError) {
 
         console.error(
-            "Delete error:",
-            error
+            "User delete error:",
+            userDeleteError
         );
 
         alert(
 
-            "Could not delete user.\n\n" +
+            "Could not delete the user.\n\n" +
 
-            "The user may be linked to another table.\n\n" +
-
-            error.message
+            userDeleteError.message
 
         );
 
         return;
-
     }
 
 
+    // ========================================
+    // STEP 6: VERIFY DELETION
+    // ========================================
+
+    if (
+        !deletedUser ||
+        deletedUser.length === 0
+    ) {
+
+        console.error(
+            "No user was deleted."
+        );
+
+        alert(
+
+            "The user was NOT deleted.\n\n" +
+
+            "Supabase did not return a deleted user.\n\n" +
+
+            "Check the DELETE RLS policy on the Users table."
+
+        );
+
+        return;
+    }
+
+
+    // ========================================
+    // SUCCESS
+    // ========================================
+
+    console.log(
+        "User successfully deleted:",
+        deletedUser
+    );
+
+
     alert(
-        "✅ User deleted successfully."
+        "✅ User and linked profile deleted successfully."
     );
 
 
@@ -307,12 +621,15 @@ async function deleteUser(id) {
 }
 
 
-// ===============================
-// START
-// ===============================
+// ========================================
+// PAGE LOAD
+// ========================================
 
-window.onload = function () {
+window.addEventListener(
+    "load",
+    function () {
 
-    loadUsers();
+        loadUsers();
 
-};
+    }
+);

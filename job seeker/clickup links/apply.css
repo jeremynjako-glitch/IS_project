@@ -1,117 +1,224 @@
-<style>
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
 body {
-    background-color: #f5fff5;
+  background: #f5fff5;
 }
 
 .container {
-    display: flex;
-    min-height: 100vh;
+  display: flex;
+  min-height: 100vh;
 }
 
-/* Sidebar */
-
+/* SIDEBAR */
 .sidebar {
-    width: 280px;
-    background-color: #1b8f3f;
-    padding: 25px;
+  width: 280px;
+  background: #198754;
+  padding: 25px;
+  min-height: 100vh;
+  color: white;
 }
 
-.sidebar-logo {
-    width: 100%;
-    height: 120px;
-    object-fit: contain;
-    margin-bottom: 20px;
+.logo {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 20px;
 }
 
-.sidebar h2,
-.sidebar p,
+.sidebar h2 {
+  margin-bottom: 10px;
+}
+
+.sidebar p {
+  margin-bottom: 25px;
+}
+
 .sidebar a {
-    color: white;
-}
-
-.sidebar-text {
-    margin-bottom: 30px;
-}
-
-.sidebar a {
-    display: block;
-    text-decoration: none;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 10px;
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 8px;
 }
 
 .sidebar a:hover {
-    background-color: #146c2f;
+  background: #146c43;
 }
 
-/* Main content */
-
+/* MAIN CONTENT */
 .content {
-    flex: 1;
-    padding: 30px;
+  flex: 1;
+  padding: 30px;
 }
 
+/* WELCOME */
 .welcome-box {
-    background-color: white;
-    padding: 25px;
-    border-radius: 15px;
-    margin-bottom: 25px;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 
 .welcome-box h1 {
-    color: #1b8f3f;
+  color: #198754;
+  margin-bottom: 10px;
+}
+
+/* JOB CARD */
+.job-card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.job-card h2 {
+  color: #198754;
+  margin-bottom: 15px;
+}
+
+.job-card p {
+  margin-bottom: 8px;
+}
+
+.apply-btn {
+  background: #198754;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+.apply-btn:hover {
+  background: #146c43;
+}
+
+/* APPLICATION FORM */
+#application-form-container {
+  margin-top: 25px;
 }
 
 .application-form {
-    background-color: white;
-    padding: 30px;
-    border-radius: 15px;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 850px;
 }
 
-.application-form label {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 8px;
-    font-weight: bold;
+.application-form h2 {
+  color: #198754;
+  margin-bottom: 10px;
 }
 
-.application-form input,
-.application-form textarea {
+#selected-job {
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+/* FORM GROUP */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #198754;
+  box-shadow: 0 0 4px rgba(25,135,84,0.3);
+}
+
+.form-group small {
+  display: block;
+  margin-top: 6px;
+  color: #666;
+}
+
+/* BUTTONS */
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.submit-btn {
+  background: #198754;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #146c43;
+}
+
+.cancel-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #b02a37;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    min-height: auto;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .application-form {
+    padding: 20px;
+  }
+
+  .form-buttons {
+    flex-direction: column;
+  }
 }
-
-.application-form textarea {
-    min-height: 150px;
-    resize: vertical;
-}
-
-.application-form button {
-    width: 100%;
-    margin-top: 25px;
-    padding: 15px;
-    border: none;
-    border-radius: 8px;
-    background-color: #1b8f3f;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.application-form button:hover {
-    background-color: #146c2f;
-}
-
-
-</style>

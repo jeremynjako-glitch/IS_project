@@ -1,82 +1,341 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apply for Job</title>
 
-    <link rel="stylesheet" href="apply.css">
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apply for Jobs</title>
+
+<link rel="stylesheet" href="apply.css">
+```
 
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <!-- Sidebar -->
+```
+<!-- SIDEBAR -->
 
-        <aside class="sidebar">
+<aside class="sidebar">
 
-            <img src="d3.jpg" alt="PataKazi Logo" class="sidebar-logo">
+    <img src="../d3.jpg" alt="PataKazi Logo" class="logo">
 
-            <h2>Apply for Job</h2>
+    <h2>PataKazi</h2>
 
-            <p class="sidebar-text">
-                Complete your application below.
-            </p>
-            <a href="../jobseeker dashboard.html">🏠 Dashboard</a>
+    <p>Apply for your next opportunity.</p>
 
-            <a href="create profile.html">👤 Create Profile</a>
+    <a href="../jobseeker dashboard.html">
+        🏠 Dashboard
+    </a>
 
-            <a href="searchjobs.html">🔍 Search Jobs</a>
+    <a href="create profile.html">
+        👤 My Profile
+    </a>
 
-            <a href="view matches.html">⭐ View Matches</a>
+    <a href="searchjobs.html">
+        🔍 Search Jobs
+    </a>
 
-            <a href="track.html">📋 Track Applications</a>
+    <a href="view matches.html">
+        ⭐ View Matches
+    </a>
 
-            <a href="view vacancy.html">💼 View Vacancies</a>
+    <a href="apply.html">
+        📝 Apply for Jobs
+    </a>
 
-            <a href="../IS Project.html">🚪 Logout</a>
+    <a href="track.html">
+        📋 Track Applications
+    </a>
 
-    
-        </aside>
+    <a href="view vacancy.html">
+        💼 View Vacancies
+    </a>
 
-        <!-- Main content -->
+    <a href="../IS Project.html" onclick="logout()">
+        🚪 Logout
+    </a>
 
-        <main class="content">
+</aside>
 
-            <div class="welcome-box">
 
-                <h1>Application Form</h1>
+<!-- MAIN CONTENT -->
 
-                <p>Software Developer - Safaricom</p>
+<main class="content">
 
-            </div>
+    <div class="welcome-box">
 
-            <form class="application-form">
+        <h1>Available Jobs</h1>
 
-                <label>Full Name</label>
-                <input type="text" placeholder="Enter your name">
-
-                <label>Email</label>
-                <input type="email" placeholder="Enter your email">
-
-                <label>Phone Number</label>
-                <input type="tel" placeholder="Enter your phone number">
-
-                <label>Upload CV</label>
-                <input type="file">
-
-                <label>Cover Letter</label>
-                <textarea placeholder="Write your cover letter here..."></textarea>
-
-                <button type="submit">Submit Application</button>
-
-            </form>
-
-        </main>
+        <p>
+            Browse available jobs and submit your application.
+        </p>
 
     </div>
 
+
+    <!-- JOBS -->
+
+    <div id="vacancies-container">
+
+        <p>Loading available jobs...</p>
+
+    </div>
+
+
+    <!-- APPLICATION FORM -->
+
+    <div
+        id="application-form-container"
+        style="display: none;"
+    >
+
+        <div class="application-form">
+
+            <h2>Job Application</h2>
+
+            <p id="selected-job"></p>
+
+
+            <form id="applicationForm">
+
+                <!-- CV -->
+
+                <div class="form-group">
+
+                    <label for="cv">
+                        Upload CV
+                    </label>
+
+                    <input
+                        type="file"
+                        id="cv"
+                        accept=".pdf,.doc,.docx"
+                        required
+                    >
+
+                    <small>
+                        Accepted formats: PDF, DOC, DOCX
+                    </small>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phoneNumber">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="phoneNumber"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EDUCATION -->
+
+                <div class="form-group">
+
+                    <label for="educationLevel">
+                        Education Level
+                    </label>
+
+                    <select
+                        id="educationLevel"
+                        required
+                    >
+
+                        <option value="">
+                            Select education level
+                        </option>
+
+                        <option value="High School">
+                            High School
+                        </option>
+
+                        <option value="Certificate">
+                            Certificate
+                        </option>
+
+                        <option value="Diploma">
+                            Diploma
+                        </option>
+
+                        <option value="Degree">
+                            Bachelor's Degree
+                        </option>
+
+                        <option value="Masters">
+                            Master's Degree
+                        </option>
+
+                        <option value="PhD">
+                            PhD
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- QUALIFICATIONS -->
+
+                <div class="form-group">
+
+                    <label for="qualifications">
+                        Qualifications
+                    </label>
+
+                    <textarea
+                        id="qualifications"
+                        rows="4"
+                        placeholder="Enter your qualifications, certificates, courses, etc."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- SKILLS -->
+
+                <div class="form-group">
+
+                    <label for="skills">
+                        Skills
+                    </label>
+
+                    <textarea
+                        id="skills"
+                        rows="4"
+                        placeholder="Example: Java, HTML, CSS, SQL, Communication, Leadership..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- YEARS OF EXPERIENCE -->
+
+                <div class="form-group">
+
+                    <label for="yearsOfExperience">
+                        Years of Experience
+                    </label>
+
+                    <input
+                        type="number"
+                        id="yearsOfExperience"
+                        min="0"
+                        placeholder="0"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EXPERIENCE -->
+
+                <div class="form-group">
+
+                    <label for="experience">
+                        Relevant Experience
+                    </label>
+
+                    <textarea
+                        id="experience"
+                        rows="5"
+                        placeholder="Describe your previous work experience..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- COVER LETTER -->
+
+                <div class="form-group">
+
+                    <label for="coverLetter">
+                        Cover Letter
+                    </label>
+
+                    <textarea
+                        id="coverLetter"
+                        rows="7"
+                        placeholder="Explain why you are suitable for this position..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- ADDITIONAL INFORMATION -->
+
+                <div class="form-group">
+
+                    <label for="additionalInformation">
+                        Additional Information
+                    </label>
+
+                    <textarea
+                        id="additionalInformation"
+                        rows="4"
+                        placeholder="Anything else you would like the employer to know?"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-buttons">
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+                        Submit Application
+                    </button>
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="cancelApplication()"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+```
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="apply.js"></script>
+
 </body>
+
 </html>

@@ -17,7 +17,7 @@
 
     <div class="container">
 
-        <!-- Left side -->
+        <!-- LEFT SIDE -->
 
         <div class="left-side">
 
@@ -27,7 +27,8 @@
 
         </div>
 
-        <!-- Right side -->
+
+        <!-- RIGHT SIDE -->
 
         <div class="right-side">
 
@@ -36,6 +37,7 @@
                 <h1>Create Account</h1>
 
                 <p>Join PataKazi today.</p>
+
 
                 <form id="signupForm">
 
@@ -46,12 +48,14 @@
                         required
                     >
 
+
                     <input
                         type="text"
                         id="lastName"
                         placeholder="Last name"
                         required
                     >
+
 
                     <input
                         type="email"
@@ -60,12 +64,14 @@
                         required
                     >
 
+
                     <input
                         type="password"
                         id="password"
                         placeholder="Password"
                         required
                     >
+
 
                     <input
                         type="password"
@@ -74,9 +80,12 @@
                         required
                     >
 
+
                     <select id="role" required>
 
-                        <option value="">Select role</option>
+                        <option value="">
+                            Select role
+                        </option>
 
                         <option value="job seeker">
                             Job Seeker
@@ -88,11 +97,16 @@
 
                     </select>
 
-                    <button type="submit">
+
+                    <button
+                        type="submit"
+                        id="signupButton"
+                    >
                         SIGN UP
                     </button>
 
                 </form>
+
 
                 <p class="login-link">
 
@@ -110,226 +124,596 @@
 
     </div>
 
-    <div id="success-message" class="success-message" style="display:none;">
 
-        <h3>✅ Registration successful!</h3>
+    <!-- SUCCESS MESSAGE -->
 
-        <p>Redirecting...</p>
+    <div
+        id="success-message"
+        class="success-message"
+        style="display:none;"
+    >
+
+        <h3>
+            ✅ Registration successful!
+        </h3>
+
+        <p>
+            Your account has been created.
+        </p>
+
+        <p>
+            Redirecting...
+        </p>
 
     </div>
 
+
+    <!-- SUPABASE -->
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- JAVASCRIPT -->
 
     <script>
 
-        const supabaseUrl = "https://fcylzerkxyaiafcosgow.supabase.co";
+        // ========================================
+        // SUPABASE CONNECTION
+        // ========================================
 
-        const supabaseKey = "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
+        const supabaseUrl =
+            "https://fcylzerkxyaiafcosgow.supabase.co";
 
-        const client = window.supabase.createClient(
-            supabaseUrl,
-            supabaseKey
-        );
 
-        document.getElementById("signupForm").addEventListener(
-            "submit",
-            async function (event) {
+        const supabaseKey =
+            "sb_publishable_IxqsWJGea3eeYQob8cdhWA_SKvBKX1w";
 
-                event.preventDefault();
 
-                const firstName = document
-                    .getElementById("firstName")
-                    .value
-                    .trim();
+        const client =
+            window.supabase.createClient(
+                supabaseUrl,
+                supabaseKey
+            );
 
-                const lastName = document
-                    .getElementById("lastName")
-                    .value
-                    .trim();
 
-                const email = document
-                    .getElementById("email")
-                    .value
-                    .trim();
+        // ========================================
+        // SIGN UP FORM
+        // ========================================
 
-                const password = document
-                    .getElementById("password")
-                    .value;
+        document
+            .getElementById("signupForm")
+            .addEventListener(
+                "submit",
+                async function(event) {
 
-                const confirmPassword = document
-                    .getElementById("confirmPassword")
-                    .value;
+                    event.preventDefault();
 
-                const role = document
-                    .getElementById("role")
-                    .value
-                    .trim();
 
-                if (password !== confirmPassword) {
+                    // ========================================
+                    // GET FORM VALUES
+                    // ========================================
 
-                    alert("Passwords do not match");
+                    const firstName =
+                        document
+                        .getElementById("firstName")
+                        .value
+                        .trim();
 
-                    return;
 
-                }
+                    const lastName =
+                        document
+                        .getElementById("lastName")
+                        .value
+                        .trim();
 
-                const { data: userData, error: userError } = await client
 
-                    .from("Users")
+                    const email =
+                        document
+                        .getElementById("email")
+                        .value
+                        .trim();
 
-                    .insert([
 
-                        {
+                    const password =
+                        document
+                        .getElementById("password")
+                        .value;
 
-                            firstName: firstName,
 
-                            lastName: lastName,
+                    const confirmPassword =
+                        document
+                        .getElementById("confirmPassword")
+                        .value;
 
-                            email: email,
 
-                            password: password,
+                    const role =
+                        document
+                        .getElementById("role")
+                        .value
+                        .trim()
+                        .toLowerCase();
 
-                            role: role,
 
-                            registrationDate: new Date()
-                                .toISOString()
-                                .split("T")[0]
+                    // ========================================
+                    // CHECK PASSWORD
+                    // ========================================
 
-                        }
+                    if (
+                        password !==
+                        confirmPassword
+                    ) {
 
-                    ])
-
-                    .select()
-
-                    .single();
-
-                if (userError) {
-
-                    alert(userError.message);
-
-                    console.log(userError);
-
-                    return;
-
-                }
-
-                const userId = userData.userId;
-
-                localStorage.setItem("userId", userId);
-
-                localStorage.setItem("role", role);
-
-                if (role === "job seeker") {
-
-                 const { data: seekerData, error: seekerError } = await client
-
-    .from("Job Seekers")
-
-    .insert([
-
-        {
-            userId: userId,
-            firstName: firstName,
-            lastName: lastName,
-            email: email,
-            phoneNumber: 0,
-            educationLevel: "",
-            location: "",
-            skills: "",
-            experience: ""
-        }
-
-    ])
-
-    .select()
-
-    .single();
-
-if (seekerError) {
-
-    alert(seekerError.message);
-
-    console.log(seekerError);
-
-    return;
-
-}
-
-localStorage.setItem("seekerId", seekerData.seekerId);
-
-                    if (seekerError) {
-
-                        alert(seekerError.message);
-
-                        console.log(seekerError);
+                        alert(
+                            "Passwords do not match."
+                        );
 
                         return;
-
                     }
 
-                    document.getElementById(
-                        "success-message"
-                    ).style.display = "block";
 
-                    setTimeout(function () {
+                    // ========================================
+                    // CHECK ROLE
+                    // ========================================
 
-                        window.location.href =
-                            "jobseeker dashboard.html";
+                    if (
+                        role !== "job seeker" &&
+                        role !== "employer"
+                    ) {
 
-                    }, 2000);
+                        alert(
+                            "Please select a valid role."
+                        );
 
-                }
+                        return;
+                    }
 
-                else if (role === "employer") {
 
-                    const { error: employerError } = await client
+                    // ========================================
+                    // DISABLE BUTTON
+                    // ========================================
 
-                        .from("Employers")
+                    const signupButton =
+                        document.getElementById(
+                            "signupButton"
+                        );
 
-                        .insert([
 
-                            {
+                    signupButton.disabled = true;
 
-                                userId: userId,
+                    signupButton.textContent =
+                        "CREATING ACCOUNT...";
 
-                                companyName: "",
 
-                                industryType: "",
+                    try {
 
-                                companywebsite: "",
 
-                                companyDescription: ""
+                        // ========================================
+                        // STEP 1
+                        // CREATE USER
+                        // ========================================
+
+                        console.log(
+                            "Creating user..."
+                        );
+
+
+                        const {
+                            data: userData,
+                            error: userError
+                        } = await client
+
+                            .from("Users")
+
+                            .insert([
+
+                                {
+
+                                    firstName:
+                                        firstName,
+
+                                    lastName:
+                                        lastName,
+
+                                    email:
+                                        email,
+
+                                    password:
+                                        password,
+
+                                    role:
+                                        role,
+
+                                    registrationDate:
+                                        new Date()
+                                        .toISOString()
+                                        .split("T")[0]
+
+                                }
+
+                            ])
+
+                            .select()
+
+                            .single();
+
+
+                        // ========================================
+                        // CHECK USER ERROR
+                        // ========================================
+
+                        if (userError) {
+
+                            console.error(
+                                "User registration error:",
+                                userError
+                            );
+
+
+                            alert(
+                                "Registration failed:\n\n" +
+                                userError.message
+                            );
+
+
+                            return;
+                        }
+
+
+                        if (!userData) {
+
+                            alert(
+                                "User account was not created."
+                            );
+
+
+                            return;
+                        }
+
+
+                        console.log(
+                            "User created:",
+                            userData
+                        );
+
+
+                        // ========================================
+                        // GET USER ID
+                        // ========================================
+
+                        const userId =
+                            userData.userId;
+
+
+                        console.log(
+                            "New User ID:",
+                            userId
+                        );
+
+
+                        // ========================================
+                        // SAVE USER INFORMATION
+                        // ========================================
+
+                        localStorage.setItem(
+                            "userId",
+                            userId
+                        );
+
+
+                        localStorage.setItem(
+                            "role",
+                            role
+                        );
+
+
+                        // ========================================
+                        // JOB SEEKER
+                        // ========================================
+
+                        if (
+                            role === "job seeker"
+                        ) {
+
+
+                            console.log(
+                                "Creating Job Seeker profile..."
+                            );
+
+
+                            const {
+                                data: seekerData,
+                                error: seekerError
+                            } = await client
+
+                                .from("Job Seekers")
+
+                                .insert([
+
+                                    {
+
+                                        userId:
+                                            userId,
+
+                                        firstName:
+                                            firstName,
+
+                                        lastName:
+                                            lastName,
+
+                                        email:
+                                            email,
+
+                                        phoneNumber:
+                                            0,
+
+                                        educationLevel:
+                                            "",
+
+                                        location:
+                                            "",
+
+                                        skills:
+                                            "",
+
+                                        experience:
+                                            ""
+
+                                    }
+
+                                ])
+
+                                .select()
+
+                                .single();
+
+
+                            // ========================================
+                            // CHECK JOB SEEKER ERROR
+                            // ========================================
+
+                            if (seekerError) {
+
+                                console.error(
+                                    "Job Seeker error:",
+                                    seekerError
+                                );
+
+
+                                alert(
+                                    "User account was created, but the Job Seeker profile could not be created.\n\n" +
+                                    seekerError.message
+                                );
+
+
+                                return;
+                            }
+
+
+                            if (!seekerData) {
+
+                                alert(
+                                    "Job Seeker profile was not created."
+                                );
+
+
+                                return;
+                            }
+
+
+                            console.log(
+                                "Job Seeker created:",
+                                seekerData
+                            );
+
+
+                            // ========================================
+                            // SAVE SEEKER ID
+                            // ========================================
+
+                            localStorage.setItem(
+                                "seekerId",
+                                seekerData.seekerId
+                            );
+
+
+                            // ========================================
+                            // SHOW SUCCESS
+                            // ========================================
+
+                            document.getElementById(
+                                "success-message"
+                            ).style.display = "block";
+
+
+                            // ========================================
+                            // REDIRECT
+                            // ========================================
+
+                            setTimeout(
+                                function() {
+
+                                    window.location.href =
+                                        "jobseeker dashboard.html";
+
+                                },
+                                2000
+                            );
+
+
+                            return;
+                        }
+
+
+                        // ========================================
+                        // EMPLOYER
+                        // ========================================
+
+                        if (
+                            role === "employer"
+                        ) {
+
+
+                            console.log(
+                                "Creating Employer profile..."
+                            );
+
+
+                            const {
+                                data: employerData,
+                                error: employerError
+                            } = await client
+
+                                .from("Employers")
+
+                                .insert([
+
+                                    {
+
+                                        userId:
+                                            userId,
+
+                                        companyName:
+                                            "",
+
+                                        industryType:
+                                            "",
+
+                                        companywebsite:
+                                            "",
+
+                                        companyDescription:
+                                            ""
+
+                                    }
+
+                                ])
+
+                                .select()
+
+                                .single();
+
+
+                            // ========================================
+                            // CHECK EMPLOYER ERROR
+                            // ========================================
+
+                            if (employerError) {
+
+                                console.error(
+                                    "Employer registration error:",
+                                    employerError
+                                );
+
+
+                                alert(
+                                    "User account was created, but the Employer profile could not be created.\n\n" +
+                                    employerError.message
+                                );
+
+
+                                return;
+                            }
+
+
+                            if (!employerData) {
+
+                                alert(
+                                    "Employer profile was not created."
+                                );
+
+
+                                return;
+                            }
+
+
+                            console.log(
+                                "Employer created:",
+                                employerData
+                            );
+
+
+                            // ========================================
+                            // SAVE EMPLOYER ID
+                            // ========================================
+
+                            if (
+                                employerData.employerId
+                            ) {
+
+                                localStorage.setItem(
+                                    "employerId",
+                                    employerData.employerId
+                                );
 
                             }
 
-                        ]);
 
-                    if (employerError) {
+                            // ========================================
+                            // SHOW SUCCESS
+                            // ========================================
 
-                        alert(employerError.message);
+                            document.getElementById(
+                                "success-message"
+                            ).style.display = "block";
 
-                        console.log(employerError);
 
-                        return;
+                            // ========================================
+                            // REDIRECT
+                            // ========================================
+
+                            setTimeout(
+                                function() {
+
+                                    window.location.href =
+                                        "employer dashboard.html";
+
+                                },
+                                2000
+                            );
+
+
+                            return;
+                        }
 
                     }
 
-                    document.getElementById(
-                        "success-message"
-                    ).style.display = "block";
 
-                    setTimeout(function () {
+                    // ========================================
+                    // UNEXPECTED ERROR
+                    // ========================================
 
-                        window.location.href =
-                            "employer dashboard.html";
+                    catch (error) {
 
-                    }, 2000);
+                        console.error(
+                            "Unexpected registration error:",
+                            error
+                        );
+
+
+                        alert(
+                            "An unexpected error occurred:\n\n" +
+                            error.message
+                        );
+
+                    }
+
+
+                    // ========================================
+                    // ENABLE BUTTON AGAIN
+                    // ========================================
+
+                    finally {
+
+                        signupButton.disabled = false;
+
+                        signupButton.textContent =
+                            "SIGN UP";
+
+                    }
 
                 }
 
-            }
-
-        );
+            );
 
     </script>
 
